@@ -28,7 +28,6 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "..", "index.html");
-
 const esc = (s) =>
   String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;",
@@ -195,15 +194,53 @@ const html = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(site.title)}</title>
   <meta name="description" content="${attr(site.description)}">
+  <meta name="author" content="Abdulmunem Medhat">
   <meta name="theme-color" content="#070a0f">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://abdulmunemmedhat-eng.github.io/v3/">
+  <link rel="canonical" href="https://abdulmunemmedhat-eng.github.io/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abdulmunem Medhat">
   <meta property="og:title" content="${attr(site.title)}">
   <meta property="og:description" content="${attr(site.description)}">
-  <meta property="og:url" content="https://abdulmunemmedhat-eng.github.io/v3/">
+  <meta property="og:url" content="https://abdulmunemmedhat-eng.github.io/">
   <meta property="og:image" content="https://abdulmunemmedhat-eng.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abdulmunem Medhat, AI and machine learning engineer: input, preprocessing, model, evaluation, deploy">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${attr(site.title)}">
+  <meta name="twitter:description" content="${attr(site.description)}">
+  <meta name="twitter:image" content="https://abdulmunemmedhat-eng.github.io/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdulmunem Medhat",
+    "jobTitle": "AI & Machine Learning Engineer",
+    "description": "${site.description.replace(/"/g, '\\"')}",
+    "url": "https://abdulmunemmedhat-eng.github.io/",
+    "email": "mailto:${site.email}",
+    "sameAs": [
+      "${site.github}",
+      "${site.linkedin}"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Egyptian E-Learning University"
+    },
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Natural Language Processing",
+      "Arabic NLP",
+      "Retrieval-augmented generation",
+      "Computer Vision",
+      "Python",
+      "FastAPI"
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -446,7 +483,7 @@ ${projectCards}
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p>&copy; <span id="year">${year}</span> Abdulmunem Medhat</p>
-    <p class="mono">v3 · the pipeline edition</p>
+    <p class="mono">One scroll, one request</p>
     <p><a href="#input">Back to the top</a> · <a href="${attr(site.cv)}" download>CV</a></p>
   </div>
 </footer>

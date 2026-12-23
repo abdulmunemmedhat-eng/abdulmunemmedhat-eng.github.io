@@ -1,5 +1,5 @@
 /* ==========================================================================
-   data.js — every piece of content on the v3 site, in one place.
+   data.js — every piece of content on the site, in one place.
    Nothing here is rendered by hand: index.html is generated from this file by
    `node tools/gen.mjs`. Edit here, then regenerate.
    ========================================================================== */
@@ -21,7 +21,7 @@ export const site = {
   githubLabel: "github.com/abdulmunemmedhat-eng",
   linkedin: "https://linkedin.com/in/abdulmunem-medhat",
   linkedinLabel: "linkedin.com/in/abdulmunem-medhat",
-  cv: "../Abdulmunem-Medhat-CV.pdf",
+  cv: "Abdulmunem-Medhat-CV.pdf",
   cvName: "Abdulmunem-Medhat-CV.pdf",
 };
 
