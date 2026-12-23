@@ -383,6 +383,45 @@
       <h2 class="headline" id="stage-deploy">Shipped, linked, running.</h2>
       <p class="lede">Nine systems, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.</p>
 
+      <div class="block" id="new-work">
+        <div class="block-head">
+          <h3 class="block-title">New work</h3>
+          <p class="block-note">Two projects added this week. The nine systems below are unchanged.</p>
+        </div>
+        <ul class="new-work">
+        <li class="card card--new reveal">
+          <div class="shot" style="--viz: #fb7185">
+            <canvas data-visual="ecg" role="img" aria-label="An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath."></canvas>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">Research</span><span class="card-sub">Does a 90% confident model stay 90% confident in another country?</span></div>
+            <h4>ECG Calibration Across Hospitals</h4>
+            <p class="meta">PTB-XL × Chapman-Shaoxing · 66,951 records · macro AUC 0.861 → 0.806</p>
+            <ul class="points"><li>One interpretable model, logistic regression over 288 hand-crafted ECG features, trained on PTB-XL in Germany and tested on Chapman-Shaoxing in China, in both directions, on the same five diagnostic superclasses.</li><li>Discrimination partly survives the move, calibration does not: macro AUC falls 0.861 → 0.806 one way and 0.884 → 0.689 the other, while pooled ECE grows 0.014 → 0.114 and 0.008 → 0.166.</li><li>Among the predictions stated at 0.85 to 0.95 confidence, the model is right 86.7% of the time in Germany and 44.2% of the time in China, at the same stated confidence of about 0.90.</li></ul>
+            <ul class="chips tags"><li>Calibration</li><li>ECE</li><li>PTB-XL</li><li>PhysioNet</li><li>scikit-learn</li></ul>
+            <div class="card-foot">
+              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li>
+        <li class="card card--new reveal">
+          <div class="shot" style="--viz: #ff3b5c">
+            <canvas data-visual="ats" role="img" aria-label="A red laser sweeping down an Arabic CV, locking one extracted field on each line it crosses."></canvas>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Arabic-first résumé extraction, benchmarked honestly</span></div>
+            <h4>Arabic CV Parser</h4>
+            <p class="meta">OCR + rules → JSON · held-out micro F1 0.553 · 24 CVs</p>
+            <ul class="points"><li>Turns an Arabic résumé, PDF or scan, into structured JSON: name, contact, education, experience with dates, skills, languages, certifications and projects, each field with a confidence score and the source line it came from.</li><li>Reports the number this kind of tool usually leaves out, how often it is wrong without saying so: on the unseen held-out set micro F1 is 0.553 over 24 CVs, kept next to the 0.46 first-contact number.</li><li>The failures are documented one by one: PDF text layers that reverse dates and phone numbers, Tesseract&#39;s Arabic model eating digits around a dash, mixed Arabic and Latin skill lines, and OCR-mangled section headers.</li></ul>
+            <ul class="chips tags"><li>Tesseract</li><li>Arabic NLP</li><li>rule-based extraction</li><li>Python</li></ul>
+            <div class="card-foot">
+              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-cv-parser" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+
       <div class="block" id="systems">
         <div class="filters" id="filters" role="group" aria-label="Filter systems by area">
           <button type="button" data-cat="All" aria-pressed="true">All</button>
@@ -395,6 +434,7 @@
         </div>
         <ul class="systems">
         <li class="card reveal" data-category="NLP">
+          <div class="strip" style="--viz: #a78bfa"><canvas data-visual="khidmaty" role="img" aria-label="A complaint routed: three chips lighting up with its category, priority and responsible body."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Graduation project · AI &amp; NLP engineer</span></div>
           <h4>Khidmaty: Arabic Complaint Classification</h4>
           <p class="meta">6 categories · priority routing · duplicate merge</p>
@@ -406,6 +446,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="NLP">
+          <div class="strip" style="--viz: #fb923c"><canvas data-visual="triageos" role="img" aria-label="A parcel read by vision and OCR while its priority climbs to CRITICAL."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">DEPI · AI &amp; ML track project</span></div>
           <h4>TriageOS: Package Complaint Triage</h4>
           <p class="meta">6 categories · 4 priority levels · RTL interface</p>
@@ -417,6 +458,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="RAG">
+          <div class="strip" style="--viz: #38bdf8"><canvas data-visual="rag" role="img" aria-label="A query pulling four chunks in, with the citation locking onto section 3, page 12."></canvas></div>
           <div class="card-top"><span class="cat">RAG</span><span class="card-sub">Retrieval-augmented QA over an Arabic knowledge base</span></div>
           <h4>MLOps MENA RAG Assistant</h4>
           <p class="meta">BM25 + multilingual-e5 · citations · 26-question eval</p>
@@ -428,6 +470,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="CV">
+          <div class="strip" style="--viz: #34d399"><canvas data-visual="plate" role="img" aria-label="A number plate detected and read character by character."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">Detection + CRNN/CTC recognition on CPU</span></div>
           <h4>Egyptian License Plate Reader</h4>
           <p class="meta">~70% cropped · ~42% full photo · CPU only</p>
@@ -439,6 +482,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="CV">
+          <div class="strip" style="--viz: #fbbf24"><canvas data-visual="invoice" role="img" aria-label="A receipt scanned line by line, each field landing in the JSON beside it."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">OCR to structured JSON</span></div>
           <h4>Arabic Invoice Extractor</h4>
           <p class="meta">Tesseract OCR · offline · JSON + CSV</p>
@@ -450,6 +494,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="Systems">
+          <div class="strip" style="--viz: #94a3b8"><canvas data-visual="shm" role="img" aria-label="Two processes exchanging packets through a ring of shared-memory slots."></canvas></div>
           <div class="card-top"><span class="cat">Systems</span><span class="card-sub">Operating systems course project</span></div>
           <h4>Chat System over Shared Memory</h4>
           <p class="meta">C++ · shared memory · IPC</p>
@@ -461,6 +506,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="NLP">
+          <div class="strip" style="--viz: #f472b6"><canvas data-visual="spam" role="img" aria-label="Messages rising into a filter: spam bounces off, ham passes through."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Spam / ham classifier</span></div>
           <h4>SMS Spam Classification</h4>
           <p class="meta">5,500+ messages · TF-IDF</p>
@@ -472,6 +518,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="ML">
+          <div class="strip" style="--viz: #4ade80"><canvas data-visual="eda" role="img" aria-label="A scatter of a million records arriving, with the fitted trend drawn over it."></canvas></div>
           <div class="card-top"><span class="cat">ML</span><span class="card-sub">Exploratory data analysis</span></div>
           <h4>Physical Fatigue Data Analysis</h4>
           <p class="meta">1,000,000+ records</p>
@@ -483,6 +530,7 @@
           </div>
         </li>
         <li class="card reveal" data-category="CV">
+          <div class="strip" style="--viz: #818cf8"><canvas data-visual="imgcls" role="img" aria-label="A forward pass running through three layers, the class bars filling behind it."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">Deep learning fundamentals</span></div>
           <h4>Image Classification Pipeline</h4>
           <p class="meta">5,000+ images</p>

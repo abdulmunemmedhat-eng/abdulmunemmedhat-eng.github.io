@@ -23,6 +23,7 @@ import {
   certifications,
   activities,
   projects,
+  newWork,
   categories,
 } from "../js/data.js";
 
@@ -158,6 +159,9 @@ const filterButtons = categories
 const projectCards = projects
   .map(
     (p) => `        <li class="card reveal" data-category="${esc(p.category)}">
+          ${p.figure ? `<div class="strip" style="--viz: ${attr(p.figure.color)}"><canvas data-visual="${attr(
+      p.figure.key
+    )}" role="img" aria-label="${attr(p.figure.alt)}"></canvas></div>` : ""}
           <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
       p.subtitle
     )}</span></div>
@@ -178,6 +182,37 @@ const projectCards = projects
                   )}</a>`
               )
               .join("")}
+          </div>
+        </li>`
+  )
+  .join("\n");
+
+const newWorkCards = newWork
+  .map(
+    (p) => `        <li class="card card--new reveal">
+          <div class="shot" style="--viz: ${attr(p.visual.color)}">
+            ${p.visual.key === "ecg"
+              ? `<canvas data-visual="ecg" role="img" aria-label="${attr(p.visual.alt)}"></canvas>`
+              : `<canvas data-visual="${attr(p.visual.key)}" role="img" aria-label="${attr(p.visual.alt)}"></canvas>`}
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
+      p.subtitle
+    )}</span></div>
+            <h4>${esc(p.title)}</h4>
+            <p class="meta">${esc(p.meta)}</p>
+            <ul class="points">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+            <ul class="chips tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+            <div class="card-foot">
+              ${p.links
+                .map(
+                  (l) =>
+                    `<a class="ext" href="${attr(l.url)}" target="_blank" rel="noopener">${esc(
+                      l.label
+                    )}</a>`
+                )
+                .join("")}
+            </div>
           </div>
         </li>`
   )
@@ -446,6 +481,16 @@ ${activityItems}
 )}<span class="hint">${esc(stages[4].hint)}</span></p>
       <h2 class="headline" id="stage-deploy">${esc(stages[4].headline)}</h2>
       <p class="lede">${esc(stages[4].lede)}</p>
+
+      <div class="block" id="new-work">
+        <div class="block-head">
+          <h3 class="block-title">New work</h3>
+          <p class="block-note">Two projects added this week. The nine systems below are unchanged.</p>
+        </div>
+        <ul class="new-work">
+${newWorkCards}
+        </ul>
+      </div>
 
       <div class="block" id="systems">
         <div class="filters" id="filters" role="group" aria-label="Filter systems by area">

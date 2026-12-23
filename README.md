@@ -1,4 +1,15 @@
-# abdulmunemmedhat-eng.github.io
+# Portfolio v2 (preview)
+
+The second version of the portfolio. It lives in its own repository so the
+published site at `abdulmunemmedhat-eng.github.io` keeps running unchanged
+until this one is approved.
+
+What is new here: the two latest projects — ECG calibration across hospitals
+and the Arabic CV parser — sit in their own block above the nine systems, each
+with a canvas graphic drawn in code (a heart beating on the ECG trace, a red
+laser sweeping an Arabic CV). Nothing about the nine systems, the sound or the
+layout changed.
+
 
 The portfolio, built as a single inference request: scrolling moves the visitor
 through the stack the work actually goes through — **Input → Preprocessing →
@@ -16,6 +27,7 @@ js/data.js        every word, number and link on the site (the source of truth)
 js/app.js         stage tracking, router, filters, the preprocessing demo
 js/flow.js        the live canvas: one particle field, five behaviours
 js/score.js       the generated score (WebAudio, no audio files)
+js/visuals.js     the two animated graphics on the new project cards
 tools/gen.mjs     renders index.html from js/data.js
 tools/og.html     source of og-image.png (rendered at 1200×630)
 og-image.png      the share card
@@ -65,6 +77,15 @@ so the setting survives from the first version of the page). A returning visitor
 who turned sound on gets it started on their first interaction, because browsers
 refuse to start audio without one. With `prefers-reduced-motion` the sound never
 starts by itself; only the button starts it.
+
+**New work (`js/visuals.js`).** Two projects added after the first release —
+ECG calibration across hospitals and the Arabic CV parser — sit in their own
+block above the nine systems, each with a canvas drawn from scratch: a heart
+that beats on the same 72 bpm cycle as the ECG trace beside it, and a red laser
+that sweeps an Arabic CV and locks a field on every line it crosses. One loop
+drives both, only the ones on screen are painted, the pixel ratio is capped,
+and `prefers-reduced-motion` gets a single frame. The nine systems below them
+are untouched.
 
 **Routing (`js/app.js`).** Hash based: `#input`, `#preprocess`, `#model`,
 `#evaluation`, `#deploy` are the stages, `#systems` the grid, and

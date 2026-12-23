@@ -275,6 +275,7 @@ export const activities = [
 /* ---- 05 Deploy: the nine systems ---- */
 export const projects = [
   {
+    figure: { key: "khidmaty", color: "#a78bfa", alt: "A complaint routed: three chips lighting up with its category, priority and responsible body." },
     slug: "khidmaty",
     title: "Khidmaty: Arabic Complaint Classification",
     category: "NLP",
@@ -300,6 +301,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "triageos", color: "#fb923c", alt: "A parcel read by vision and OCR while its priority climbs to CRITICAL." },
     slug: "triageos",
     title: "TriageOS: Package Complaint Triage",
     category: "NLP",
@@ -324,6 +326,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "rag", color: "#38bdf8", alt: "A query pulling four chunks in, with the citation locking onto section 3, page 12." },
     slug: "mlops-rag",
     title: "MLOps MENA RAG Assistant",
     category: "RAG",
@@ -352,6 +355,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "plate", color: "#34d399", alt: "A number plate detected and read character by character." },
     slug: "plate-reader",
     title: "Egyptian License Plate Reader",
     category: "CV",
@@ -373,6 +377,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "invoice", color: "#fbbf24", alt: "A receipt scanned line by line, each field landing in the JSON beside it." },
     slug: "invoice-extractor",
     title: "Arabic Invoice Extractor",
     category: "CV",
@@ -393,6 +398,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "shm", color: "#94a3b8", alt: "Two processes exchanging packets through a ring of shared-memory slots." },
     slug: "shared-memory-chat",
     title: "Chat System over Shared Memory",
     category: "Systems",
@@ -413,6 +419,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "spam", color: "#f472b6", alt: "Messages rising into a filter: spam bounces off, ham passes through." },
     slug: "sms-spam",
     title: "SMS Spam Classification",
     category: "NLP",
@@ -433,6 +440,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "eda", color: "#4ade80", alt: "A scatter of a million records arriving, with the fitted trend drawn over it." },
     slug: "fatigue-eda",
     title: "Physical Fatigue Data Analysis",
     category: "ML",
@@ -452,6 +460,7 @@ export const projects = [
     },
   },
   {
+    figure: { key: "imgcls", color: "#818cf8", alt: "A forward pass running through three layers, the class bars filling behind it." },
     slug: "image-classification",
     title: "Image Classification Pipeline",
     category: "CV",
@@ -468,6 +477,54 @@ export const projects = [
       model: "An image classification network.",
       eval: "Measured on held-out data.",
       ship: "A training notebook.",
+    },
+  },
+];
+
+/* ---- New work: the two projects added last, in their own block above the grid.
+   They are deliberately not part of `projects`: the nine systems below are
+   untouched until he decides what stays. ---- */
+export const newWork = [
+  {
+    slug: "ecg-calibration",
+    title: "ECG Calibration Across Hospitals",
+    category: "Research",
+    subtitle: "Does a 90% confident model stay 90% confident in another country?",
+    meta: "PTB-XL × Chapman-Shaoxing · 66,951 records · macro AUC 0.861 → 0.806",
+    bullets: [
+      "One interpretable model, logistic regression over 288 hand-crafted ECG features, trained on PTB-XL in Germany and tested on Chapman-Shaoxing in China, in both directions, on the same five diagnostic superclasses.",
+      "Discrimination partly survives the move, calibration does not: macro AUC falls 0.861 → 0.806 one way and 0.884 → 0.689 the other, while pooled ECE grows 0.014 → 0.114 and 0.008 → 0.166.",
+      "Among the predictions stated at 0.85 to 0.95 confidence, the model is right 86.7% of the time in Germany and 44.2% of the time in China, at the same stated confidence of about 0.90.",
+    ],
+    tags: ["Calibration", "ECE", "PTB-XL", "PhysioNet", "scikit-learn"],
+    links: [
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" },
+    ],
+    visual: {
+      key: "ecg",
+      color: "#fb7185",
+      alt: "An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath.",
+    },
+  },
+  {
+    slug: "arabic-cv-parser",
+    title: "Arabic CV Parser",
+    category: "NLP",
+    subtitle: "Arabic-first résumé extraction, benchmarked honestly",
+    meta: "OCR + rules → JSON · held-out micro F1 0.553 · 24 CVs",
+    bullets: [
+      "Turns an Arabic résumé, PDF or scan, into structured JSON: name, contact, education, experience with dates, skills, languages, certifications and projects, each field with a confidence score and the source line it came from.",
+      "Reports the number this kind of tool usually leaves out, how often it is wrong without saying so: on the unseen held-out set micro F1 is 0.553 over 24 CVs, kept next to the 0.46 first-contact number.",
+      "The failures are documented one by one: PDF text layers that reverse dates and phone numbers, Tesseract's Arabic model eating digits around a dash, mixed Arabic and Latin skill lines, and OCR-mangled section headers.",
+    ],
+    tags: ["Tesseract", "Arabic NLP", "rule-based extraction", "Python"],
+    links: [
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/arabic-cv-parser" },
+    ],
+    visual: {
+      key: "ats",
+      color: "#ff3b5c",
+      alt: "A red laser sweeping down an Arabic CV, locking one extracted field on each line it crosses.",
     },
   },
 ];
