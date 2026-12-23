@@ -262,9 +262,9 @@ export const certifications = [
   { title: "Python for Data Science, AI & Development", issuer: "IBM (Coursera)", date: "Oct 2026" },
   { title: "Python Libraries for Data Science", issuer: "Simplilearn SkillUp", date: "Oct 2026" },
   { title: "Mathematics for Machine Learning", issuer: "Simplilearn SkillUp", date: "Sep 2026" },
-  { title: "Python Programming Basics", issuer: "MCIT — Artificial Intelligence Academy", date: "Sep 2026" },
-  { title: "Information Technology Specialist: Artificial Intelligence", issuer: "Certiport / Pearson", date: "Aug 2026" },
-  { title: "AI Fundamentals", issuer: "IBM SkillsBuild", date: "" },
+  { title: "Python Programming Basics", issuer: "Mahara-Tech (MCIT) — Artificial Intelligence Academy", date: "Sep 2026" },
+  { title: "Information Technology Specialist (ITS): Artificial Intelligence", issuer: "Certiport / Pearson", date: "Aug 2026" },
+  { title: "AI Fundamentals: Foundations for Understanding AI", issuer: "IBM SkillsBuild", date: "" },
 ];
 
 export const activities = [
