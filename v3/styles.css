@@ -1214,11 +1214,10 @@ h3.block-title {
 
 .card-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 9px;
-  min-height: 44px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 8px;
 }
 
 .cat {
@@ -1233,8 +1232,14 @@ h3.block-title {
 }
 
 .card-sub {
+  min-height: 2.56em;
   font-size: 0.75rem;
+  line-height: 1.28;
   color: var(--muted);
+}
+
+.cat {
+  flex: none;
 }
 
 .card h4 {

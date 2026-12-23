@@ -205,7 +205,7 @@ export function createFlow(canvas, options = {}) {
     // the endpoint port: only while deploying
     if (mix.stream > 0.3) {
       const px = W * 0.965;
-      ctx.strokeStyle = rgb(0.3 * mix.stream);
+      ctx.strokeStyle = rgb(0.2 * mix.stream);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(px, 0);

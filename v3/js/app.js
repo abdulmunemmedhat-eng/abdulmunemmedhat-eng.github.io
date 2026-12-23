@@ -38,8 +38,15 @@ function setStage(id) {
   if (section && flow) flow.setStage(id, accentOf(section));
   score.setStage(id);
   railLinks.forEach((a) => {
-    if (a.dataset.stage === id) a.setAttribute("aria-current", "true");
-    else a.removeAttribute("aria-current");
+    if (a.dataset.stage === id) {
+      a.setAttribute("aria-current", "true");
+      const rail = a.parentElement && a.parentElement.parentElement;
+      if (rail && rail.scrollWidth > rail.clientWidth + 4) {
+        rail.scrollLeft = Math.max(0, a.offsetLeft - 20);
+      }
+    } else {
+      a.removeAttribute("aria-current");
+    }
   });
   legendLinks.forEach((a) => {
     if (a.dataset.stage === id) a.setAttribute("aria-current", "true");
