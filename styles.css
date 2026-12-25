@@ -406,8 +406,24 @@ h1 {
   line-height: 0.98;
 }
 
+.avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  background: var(--line);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 38%, transparent),
+    0 0 0 5px color-mix(in oklab, var(--accent) 7%, transparent),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* the portrait rides beside the surname, so it hugs the name at every width */
 h1 .surname {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
   color: var(--ink-soft);
   font-weight: 420;
 }
@@ -1698,6 +1714,15 @@ html:not(.js) .card-foot button {
 
   .block-note {
     max-width: 46ch;
+  }
+
+  h1 .surname {
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
   }
 }
 
