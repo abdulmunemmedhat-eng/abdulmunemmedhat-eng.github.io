@@ -705,5 +705,124 @@ const ocrheat = {
   },
 };
 
-export const cardScenes = { plate, invoice, khidmaty, triageos, rag, shm, spam, eda, imgcls, ocrheat };
+/* ------------------------------------------------------------------ telco */
+/* The question goes into a stack of 3GPP specifications, the ranked clauses
+   come back out beside it, and the leaderboard numbers fill on the right. */
+const telco = {
+  color: "#a3e635",
+  draw(ctx, W, H, t, C) {
+    frame(ctx, W, H, C.color);
+
+    const cycle = mod(t, 7) / 7;
+    const scan = mod(t, 2.6) / 2.6;
+    const rank = ease(seg(cycle, 0.03, 0.17));
+    const pick = ease(seg(cycle, 0.14, 0.24));
+    const fill = ease(seg(cycle, 0.18, 0.30));
+
+    /* the specification stack: three slabs, the top one readable */
+    const dx = W * 0.05, dy = H * 0.26, dw = W * 0.24, dh = H * 0.52;
+    for (let i = 2; i >= 0; i -= 1) {
+      const o = i * 3.2;
+      rr(ctx, dx + o, dy - o, dw, dh, 3);
+      ctx.fillStyle = i === 0 ? "#0e1610" : "rgba(255,255,255,0.028)";
+      ctx.fill();
+      ctx.strokeStyle = i === 0 ? rgba(C.color, 0.30) : "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    /* the clause text on the top page, and the beam that reads it */
+    ctx.save();
+    rr(ctx, dx, dy, dw, dh, 3);
+    ctx.clip();
+    for (let i = 0; i < 6; i += 1) {
+      const ly = dy + dh * (0.16 + i * 0.135);
+      ctx.fillStyle = "rgba(226,232,240,0.20)";
+      ctx.fillRect(dx + dw * 0.10, ly, dw * (i % 3 === 2 ? 0.46 : 0.78), 1.6);
+    }
+    const by = dy + dh * scan;
+    const beam = ctx.createLinearGradient(0, by - dh * 0.26, 0, by);
+    beam.addColorStop(0, rgba(C.color, 0));
+    beam.addColorStop(1, rgba(C.color, 0.26));
+    ctx.fillStyle = beam;
+    ctx.fillRect(dx, by - dh * 0.26, dw, dh * 0.26);
+    ctx.fillStyle = rgba(C.color, 0.8);
+    ctx.fillRect(dx, by, dw, 1.2);
+    ctx.restore();
+
+    /* the beam's finding travelling to the ranked clauses */
+    const ax = dx + dw + 6, bx = W * 0.34;
+    const at = mod(t * 0.8, 1);
+    ctx.save();
+    ctx.strokeStyle = rgba(C.color, 0.18);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ax, H * 0.5);
+    ctx.lineTo(bx - 4, H * 0.5);
+    ctx.stroke();
+    ctx.fillStyle = rgba(C.color, 0.95);
+    glowOn(ctx, rgba(C.color, 0.9), 9);
+    ctx.beginPath();
+    ctx.arc(ax + (bx - ax) * ease(at), H * 0.5, 2, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    /* the retrieved clauses, best first */
+    const cx = W * 0.35, cw = W * 0.27;
+    const widths = [0.98, 0.68, 0.46, 0.30];
+    widths.forEach((w, i) => {
+      const y = H * (0.22 + i * 0.145);
+      const on = rank > i * 0.19;
+      const top = i === 0;
+      ctx.save();
+      rr(ctx, cx, y, Math.max(3, cw * (on ? w : 0.02)), H * 0.09, 3);
+      ctx.fillStyle = top
+        ? rgba(C.color, 0.16 + 0.30 * pick)
+        : on
+        ? "rgba(255,255,255,0.10)"
+        : "rgba(255,255,255,0.04)";
+      if (top && pick > 0.15) glowOn(ctx, rgba(C.color, 0.55), 8);
+      if (top) {
+        ctx.strokeStyle = rgba(C.color, 0.35 + 0.4 * pick);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.fill();
+      ctx.restore();
+    });
+
+    /* the leaderboard numbers, filled from the real values */
+    const sx = W * 0.68, sw = W * 0.26;
+    const rows = [
+      { name: "SCORE", v: 0.805, val: "0.805" },
+      { name: "ACC", v: 0.88, val: "0.88" },
+    ];
+    rows.forEach((r, i) => {
+      const y = H * (0.40 + i * 0.30);
+      label(ctx, r.name, sx, y - 4, { size: 7, color: "rgba(148,163,184,0.85)" });
+      label(ctx, r.val, sx + sw, y - 4, {
+        size: 7,
+        align: "right",
+        color: i === 0 ? rgba(C.color, 0.95) : "rgba(226,232,240,0.85)",
+      });
+      ctx.save();
+      rr(ctx, sx, y, sw, 7, 3.5);
+      ctx.fillStyle = "rgba(255,255,255,0.07)";
+      ctx.fill();
+      rr(ctx, sx, y, Math.max(2, sw * r.v * fill), 7, 3.5);
+      ctx.fillStyle = i === 0 ? rgba(C.color, 0.95) : "rgba(226,232,240,0.78)";
+      if (i === 0 && fill > 0.5) glowOn(ctx, rgba(C.color, 0.8), 10);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    label(ctx, "3GPP REL-19", 14, 20, { size: 8, color: "rgba(238,243,249,0.82)" });
+    label(ctx, "TOP CLAUSES", W * 0.35, 20, { size: 7, color: "rgba(148,163,184,0.62)" });
+    label(ctx, "PRIVATE LB", W - 14, 20, { size: 8, align: "right", color: rgba(C.color, 0.9) });
+    label(ctx, "RETRIEVAL", 14, H - 12, { size: 8, color: rgba(C.color, 0.8) });
+    label(ctx, "TOK EFF 63.1", W - 14, H - 12, { size: 8, align: "right", color: "rgba(148,163,184,0.85)" });
+  },
+};
+
+export const cardScenes = { plate, invoice, khidmaty, triageos, rag, shm, spam, eda, imgcls, ocrheat, telco };
 

@@ -327,7 +327,7 @@ ${rail}
               Download CV
             </a>
             <a class="btn" href="mailto:${attr(site.email)}">Email me</a>
-            <a class="btn" href="#new-work">See all twelve projects</a>
+            <a class="btn" href="#new-work">See all thirteen projects</a>
           </div>
           <p class="hero-facts">
             <span><span class="k">Mail</span><a href="mailto:${attr(site.email)}">${esc(
@@ -555,7 +555,7 @@ ${projectCards}
 
 <noscript>
   <p class="noscript">
-    Everything on this page is readable without JavaScript: the five stages, all twelve projects, the numbers and
+    Everything on this page is readable without JavaScript: the five stages, all thirteen projects, the numbers and
     the links. Scripting adds the live background, the generated sound and the per-project pipeline view.
   </p>
 </noscript>

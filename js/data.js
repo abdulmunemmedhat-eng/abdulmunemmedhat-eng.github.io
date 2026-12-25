@@ -70,7 +70,7 @@ export const stages = [
     hint: "the response",
     headline: "Shipped, linked, running.",
     lede:
-      "Twelve projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.",
+      "Thirteen projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.",
   },
 ];
 
@@ -516,7 +516,40 @@ export const projects = [
       ship: "A training notebook.",
     },
   },
+  {
+    figure: {
+      key: "telco",
+      color: "#a3e635",
+      alt: "A question pulled out of a stack of 3GPP specifications, the retrieved clauses ranked beside it, and the leaderboard score filling to 0.805.",
+    },
+    slug: "telco-retrieve",
+    title: "TelcoRetrieve: Answers from 3GPP Specifications",
+    category: "RAG",
+    subtitle: "ITU Zindi TelcoRetrieve Challenge · retrieval and answering over telecom standards",
+    meta: "private leaderboard 0.805329254 · answer accuracy 0.88 · token efficiency 63.11",
+    bullets: [
+      "Retrieval over the 3GPP Rel-19 specifications: a question comes in, the pipeline finds the clauses that answer it, and Gemma 3n E4B-it answers from those clauses instead of from memory.",
+      "Closed the first phase at 0.805329254 on the private leaderboard, with answer accuracy 0.88 and token efficiency 63.11; the first working submission scored 0.744.",
+      "Token efficiency is scored, so the context is spent deliberately: the answer is written from the retrieved clauses, not from a model asked to know telecom standards by heart.",
+      "Every run reproduces the submitted file. The pipeline is locked and the environment pinned, so a rerun lands on the same submission instead of a slightly different one.",
+    ],
+    tags: ["RAG", "Gemma 3n E4B-it", "3GPP Rel-19", "retrieval", "Python"],
+    links: [
+      {
+        label: "Competition",
+        url: "https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge",
+      },
+    ],
+    trace: {
+      input: "Questions about telecom standards, answered from the 3GPP Rel-19 documents.",
+      prep: "The specifications split into retrievable passages, so an answer can point at the clause it came from.",
+      model: "Retrieval picks the passages; Gemma 3n E4B-it answers from them.",
+      eval: "Private leaderboard 0.805329254, answer accuracy 0.88, token efficiency 63.11.",
+      ship: "A locked submission pipeline that regenerates the same file on every run.",
+    },
+  },
 ];
+
 
 /* ---- New work: the two projects added last, in their own block above the grid.
    They are deliberately not part of `projects`: the nine systems below are
