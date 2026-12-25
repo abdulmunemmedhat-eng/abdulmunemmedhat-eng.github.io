@@ -818,7 +818,7 @@ const telco = {
 
     label(ctx, "3GPP REL-19", 14, 20, { size: 8, color: "rgba(238,243,249,0.82)" });
     label(ctx, "TOP CLAUSES", W * 0.35, 20, { size: 7, color: "rgba(148,163,184,0.62)" });
-    label(ctx, "PRIVATE LB", W - 14, 20, { size: 8, align: "right", color: rgba(C.color, 0.9) });
+    label(ctx, "PUBLIC LB", W - 14, 20, { size: 8, align: "right", color: rgba(C.color, 0.9) });
     label(ctx, "RETRIEVAL", 14, H - 12, { size: 8, color: rgba(C.color, 0.8) });
     label(ctx, "TOK EFF 63.1", W - 14, H - 12, { size: 8, align: "right", color: "rgba(148,163,184,0.85)" });
   },
