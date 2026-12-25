@@ -1826,5 +1826,52 @@ html:not(.js) .card--new .shot { display: none; }
 @media (max-width: 1000px) {
   .new-work {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* once the cards stack, a full-width 16:10 graphic takes over the card and
+     the page. As a short band it still shows the work, and the text leads. */
+  .card--new .shot {
+    aspect-ratio: auto;
+    height: 150px;
+  }
+
+  .card--new .new-body {
+    padding: 16px 16px 14px;
+  }
+
+  .card--new .card-top {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  /* the reserved sub-line height keeps the three columns aligned on a desktop;
+     stacked there is nothing to align to */
+  .card--new .card-sub {
+    min-height: 0;
+  }
+
+  .card--new h4 {
+    font-size: 1rem;
+  }
+
+  .card--new .meta {
+    margin-top: 6px;
+    font-size: 0.72rem;
+  }
+
+  .card--new ul.points {
+    margin-top: 10px;
+    gap: 6px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .card--new .tags {
+    margin-top: 11px;
+  }
+
+  .card--new .card-foot {
+    padding-top: 12px;
   }
 }
