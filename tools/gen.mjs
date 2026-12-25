@@ -6,7 +6,7 @@
      node tools/gen.mjs
    ========================================================================== */
 
-import { writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import {
@@ -232,6 +232,17 @@ const newWorkCards = newWork
   .join("\n");
 
 const year = new Date().getFullYear();
+const assetVersion = Date.now();
+const versionedModuleImports = Object.fromEntries(
+  readdirSync(join(here, "..", "js"))
+    .filter((file) => file.endsWith(".js"))
+    .sort()
+    .map((file) => {
+      const specifier = `./${file}`;
+      const url = `./js/${file}`;
+      return [specifier, `${url}?v=${assetVersion}`];
+    })
+);
 
 /* ---------- the page ---------- */
 
@@ -290,7 +301,7 @@ const html = `<!DOCTYPE html>
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=${assetVersion}">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -561,7 +572,10 @@ ${projectCards}
   </p>
 </noscript>
 
-<script type="module" src="js/app.js"></script>
+<script type="importmap">
+  {"imports":${JSON.stringify(versionedModuleImports)}}
+</script>
+<script type="module" src="js/app.js?v=${assetVersion}"></script>
 </body>
 </html>
 `;
