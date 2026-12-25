@@ -514,12 +514,15 @@ if (densityButtons.length) {
   });
 }
 
-/* ---------------- ECG calibration readout ---------------- */
+/* ---------------- calibration readouts, one per card ---------------- */
 
-const calib = $("[data-calib-root]");
-if (calib) {
-  const project = newWork.find((p) => p.slug === "ecg-calibration");
+$$("[data-calib-root]").forEach((calib) => {
+  const card = calib.closest("[data-slug]");
+  const slug = card ? card.getAttribute("data-slug") : null;
+  const project = newWork.find((p) => p.slug === slug);
   const views = (project && project.calibration && project.calibration.views) || [];
+  if (!views.length) return;
+
   const rowsEl = $("[data-calib-rows]", calib);
   const buttons = $$("[data-calib]", calib);
 
@@ -545,7 +548,7 @@ if (calib) {
 
   buttons.forEach((b) => b.addEventListener("click", () => paintCalib(b.dataset.calib)));
   if (buttons.length) paintCalib(buttons[0].dataset.calib);
-}
+});
 
 /* ---------------- command palette ---------------- */
 
