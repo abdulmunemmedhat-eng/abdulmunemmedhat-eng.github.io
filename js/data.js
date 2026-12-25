@@ -260,7 +260,6 @@ export const education = [
   {
     title: "B.Sc. Computer Science (Artificial Intelligence)",
     org: "Egyptian E-Learning University (EELU) · Faculty of Computers and Information",
-    note: "GPA 3.0 / 4.0",
     date: "2023 – 2027 (expected)",
   },
 ];
@@ -523,6 +522,67 @@ export const projects = [
    the grid. They are deliberately not part of `projects`: the ten systems
    below keep their order and their text. ---- */
 export const newWork = [
+  {
+    slug: "predictive-rps",
+    title: "Predictive Rock-Paper-Scissors",
+    category: "ML",
+    subtitle: "A Markov model that learns your habits, and tells you what it learned",
+    meta: "44.0% vs a human-like player · 33.3% baseline · 360,000 simulated rounds",
+    bullets: [
+      "A second-order Markov model with Laplace smoothing and decay reads the last two moves and plays the counter to the most likely next one. Against a simulated player who adapts the way people do it wins 44.0% of rounds over 360,000 rounds, against the 33.3% baseline of random play; against a purely random player it stays at 33.3%.",
+      "It recovers when the player changes: 96.2% after the habit shifts. All three levels are measured against the same adaptive player instead of labelled by feel: easy 32.6%, medium 31.7%, hard 44.0%.",
+      "The \u201cwhat the AI learned about you\u201d panel turns the player's own rounds into statements, each with the number of rounds behind it, computed from their moves rather than written in advance.",
+      "A 50-round challenge keeps the best score in the browser. Every sound is generated with the Web Audio API (kick, hi-hat, bass, bell), so there are no audio files and no licensed assets, and 37 Egyptian Arabic lines cover the moments of play.",
+    ],
+    tags: ["JavaScript (vanilla)", "Markov chains", "Web Audio API", "simulation"],
+    links: [
+      { label: "Play it", url: "https://abdulmunemmedhat-eng.github.io/predictive-rps/" },
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/predictive-rps" },
+    ],
+    /* the measured numbers under the figure: win rates from the repo's own
+       simulations, the same read on each regime. */
+    calibration: {
+      note: "Win rates from the repo's own simulations (results/measurements.json), 95% Wilson intervals.",
+      views: [
+        {
+          id: "adaptive",
+          label: "vs human-like player",
+          rows: [
+            { k: "win rate, hard", v: "44.0%" },
+            { k: "win rate, random", v: "33.3%" },
+            { k: "rounds simulated", v: "360,000" },
+          ],
+        },
+        {
+          id: "habit",
+          label: "after a habit change",
+          rows: [
+            { k: "win rate after the switch", v: "96.2%" },
+            { k: "rounds scored", v: "90,000" },
+            { k: "same model, decay off", v: "29.6%" },
+          ],
+        },
+      ],
+    },
+    visual: {
+      gif: "assets/rps-clash.gif",
+      poster: "assets/rps-clash-poster.webp",
+      color: "#22d3ee",
+      alt: "An animated clash of the game's own hands: scissors against paper, then rock against scissors, then paper against rock, the winner glowing and the result line changing every round.",
+    },
+    shots: [
+      {
+        src: "assets/rps-challenge.webp",
+        label: "50-round challenge",
+        alt: "The 50-round challenge result card on a phone: 27 rounds won, 16 to the AI, 7 ties, a 54.0% win rate and +20.7 points above the 33.3% baseline, with the best challenge score kept in the browser.",
+      },
+      {
+        src: "assets/rps-insights.webp",
+        label: "What the AI learned",
+        alt: "The 'what the AI learned about you' screen on a phone: six statements computed from the player's 50 rounds, each with the number of rounds it was computed from.",
+      },
+    ],
+  },
   {
     slug: "bilingual-job-ad-field-extractor",
     title: "Bilingual Job Ad Field Extractor",

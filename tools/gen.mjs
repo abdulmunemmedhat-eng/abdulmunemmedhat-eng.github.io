@@ -238,9 +238,28 @@ const newWorkCards = newWork
     ]
       .filter(Boolean)
       .join("\n              ");
+    const shotInner = viz.gif
+      ? `<img src="${attr(viz.gif)}" alt="${attr(viz.alt)}" loading="lazy" decoding="async" onerror="this.remove()">`
+      : `<canvas data-visual="${attr(viz.key)}" role="img" aria-label="${attr(viz.alt)}"></canvas>`;
+    const shotStyle = viz.gif
+      ? `--viz: ${attr(viz.color)}; background-image: url('${attr(viz.poster)}')`
+      : `--viz: ${attr(viz.color)}`;
+    const shotClass = viz.gif ? "shot shot--gif" : "shot";
+    const shots = p.shots && p.shots.length
+      ? `
+            <div class="shots">${p.shots
+              .map(
+                (s) => `
+              <figure><img src="${attr(s.src)}" alt="${attr(s.alt)}" loading="lazy" decoding="async"><figcaption>${esc(
+                  s.label
+                )}</figcaption></figure>`
+              )
+              .join("")}
+            </div>`
+      : "";
     return `        <li class="card card--new reveal" data-slug="${attr(p.slug)}">
-          <div class="shot" style="--viz: ${attr(viz.color)}">
-            <canvas data-visual="${attr(viz.key)}" role="img" aria-label="${attr(viz.alt)}"></canvas>
+          <div class="${shotClass}" style="${shotStyle}">
+            ${shotInner}
           </div>${p.calibration ? "\n" + calibBlock(p.calibration) : ""}
           <div class="new-body">
             <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
@@ -249,7 +268,7 @@ const newWorkCards = newWork
             <h4>${esc(p.title)}</h4>
             <p class="meta">${esc(p.meta)}</p>
             <ul class="points">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-            <ul class="chips tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+            <ul class="chips tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${shots}
             <div class="card-foot">
               ${foot}
             </div>

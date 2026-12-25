@@ -1865,6 +1865,59 @@ html:not(.js) .card .strip { display: none; }
   background: var(--viz, var(--accent));
 }
 
+/* a real screenshot or a generated GIF instead of a drawn figure */
+.card--new .shot--gif {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card--new .shot--gif img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* the still screenshots under a card: the challenge card and the insight screen */
+.card .shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.card .shots figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #080b14;
+}
+
+.card .shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card .shots figcaption {
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 420px) {
+  .card .shots { grid-template-columns: 1fr; }
+}
+
 html:not(.js) .card--new .shot { display: none; }
 
 /* The newest work gets a wide card on desktop. The three earlier cards keep their row. */

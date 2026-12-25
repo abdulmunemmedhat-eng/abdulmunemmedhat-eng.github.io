@@ -54,7 +54,7 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
   <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=1798224889420">
+  <link rel="stylesheet" href="styles.css?v=1798233618683">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +91,7 @@
       <div class="hero">
         <div>
           <p class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span>01 · Input — the raw signal</p>
-          <h1 id="stage-input">Abdulmunem<span class="surname">Medhat<img class="avatar" src="assets/avatar-64.jpg" srcset="assets/avatar-64.jpg 1x, assets/avatar-128.jpg 2x" width="64" height="64" alt="" decoding="async"></span></h1>
+          <h1 id="stage-input">Abdulmunem<span class="surname">Medhat</span></h1>
           <p class="hero-role">AI &amp; Machine Learning · Python · NLP <span>· Assiut, Egypt</span></p>
           <p class="hero-lede">Final-year Computer Science (AI) student in Assiut who builds Arabic-language machine learning systems end to end: the data, the model, the endpoint it runs on, and an evaluation that says what the numbers actually mean.</p>
           <p class="avail"><span class="dot" aria-hidden="true"></span>Open to ML internships, junior roles and freelance work</p>
@@ -335,7 +335,7 @@
             <div class="block-head"><h3 class="block-title">Education</h3></div>
             <ul class="certs">
           <li>
-            <div><span class="c-title">B.Sc. Computer Science (Artificial Intelligence)</span><span class="c-issuer">Egyptian E-Learning University (EELU) · Faculty of Computers and Information · GPA 3.0 / 4.0</span></div>
+            <div><span class="c-title">B.Sc. Computer Science (Artificial Intelligence)</span><span class="c-issuer">Egyptian E-Learning University (EELU) · Faculty of Computers and Information</span></div>
             <span class="c-date">2023 – 2027 (expected)</span>
           </li>
             </ul>
@@ -404,6 +404,38 @@
           <p class="block-note">The most recent builds.</p>
         </div>
         <ul class="new-work">
+        <li class="card card--new reveal" data-slug="predictive-rps">
+          <div class="shot shot--gif" style="--viz: #22d3ee; background-image: url('assets/rps-clash-poster.webp')">
+            <img src="assets/rps-clash.gif" alt="An animated clash of the game&#39;s own hands: scissors against paper, then rock against scissors, then paper against rock, the winner glowing and the result line changing every round." loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
+          <div class="calib" data-calib-root>
+            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
+              <button type="button" data-calib="adaptive" aria-pressed="true">vs human-like player</button>
+              <button type="button" data-calib="habit" aria-pressed="false">after a habit change</button>
+            </div>
+            <ul class="calib-rows" data-calib-rows>
+              <li><span class="k">win rate, hard</span><span class="v">44.0%</span></li>
+              <li><span class="k">win rate, random</span><span class="v">33.3%</span></li>
+              <li><span class="k">rounds simulated</span><span class="v">360,000</span></li>
+            </ul>
+            <p class="calib-note">Win rates from the repo&#39;s own simulations (results/measurements.json), 95% Wilson intervals.</p>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">ML</span><span class="card-sub">A Markov model that learns your habits, and tells you what it learned</span></div>
+            <h4>Predictive Rock-Paper-Scissors</h4>
+            <p class="meta">44.0% vs a human-like player · 33.3% baseline · 360,000 simulated rounds</p>
+            <ul class="points"><li>A second-order Markov model with Laplace smoothing and decay reads the last two moves and plays the counter to the most likely next one. Against a simulated player who adapts the way people do it wins 44.0% of rounds over 360,000 rounds, against the 33.3% baseline of random play; against a purely random player it stays at 33.3%.</li><li>It recovers when the player changes: 96.2% after the habit shifts. All three levels are measured against the same adaptive player instead of labelled by feel: easy 32.6%, medium 31.7%, hard 44.0%.</li><li>The “what the AI learned about you” panel turns the player&#39;s own rounds into statements, each with the number of rounds behind it, computed from their moves rather than written in advance.</li><li>A 50-round challenge keeps the best score in the browser. Every sound is generated with the Web Audio API (kick, hi-hat, bass, bell), so there are no audio files and no licensed assets, and 37 Egyptian Arabic lines cover the moments of play.</li></ul>
+            <ul class="chips tags"><li>JavaScript (vanilla)</li><li>Markov chains</li><li>Web Audio API</li><li>simulation</li></ul>
+            <div class="shots">
+              <figure><img src="assets/rps-challenge.webp" alt="The 50-round challenge result card on a phone: 27 rounds won, 16 to the AI, 7 ties, a 54.0% win rate and +20.7 points above the 33.3% baseline, with the best challenge score kept in the browser." loading="lazy" decoding="async"><figcaption>50-round challenge</figcaption></figure>
+              <figure><img src="assets/rps-insights.webp" alt="The &#39;what the AI learned about you&#39; screen on a phone: six statements computed from the player&#39;s 50 rounds, each with the number of rounds it was computed from." loading="lazy" decoding="async"><figcaption>What the AI learned</figcaption></figure>
+            </div>
+            <div class="card-foot">
+              <a class="ext" href="https://abdulmunemmedhat-eng.github.io/predictive-rps/" target="_blank" rel="noopener">Play it</a>
+              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/predictive-rps" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li>
         <li class="card card--new reveal" data-slug="bilingual-job-ad-field-extractor">
           <div class="shot" style="--viz: #67e8f9">
             <canvas data-visual="jobad" role="img" aria-label="An illustration of five highlighted spans in a job ad connecting to their extracted field labels."></canvas>
@@ -669,8 +701,8 @@
 </noscript>
 
 <script type="importmap">
-  {"imports":{"./app.js":"./js/app.js?v=1798224889420","./cards.js":"./js/cards.js?v=1798224889420","./data.js":"./js/data.js?v=1798224889420","./flow.js":"./js/flow.js?v=1798224889420","./palette.js":"./js/palette.js?v=1798224889420","./score.js":"./js/score.js?v=1798224889420","./visuals.js":"./js/visuals.js?v=1798224889420"}}
+  {"imports":{"./app.js":"./js/app.js?v=1798233618683","./cards.js":"./js/cards.js?v=1798233618683","./data.js":"./js/data.js?v=1798233618683","./flow.js":"./js/flow.js?v=1798233618683","./palette.js":"./js/palette.js?v=1798233618683","./score.js":"./js/score.js?v=1798233618683","./visuals.js":"./js/visuals.js?v=1798233618683"}}
 </script>
-<script type="module" src="js/app.js?v=1798224889420"></script>
+<script type="module" src="js/app.js?v=1798233618683"></script>
 </body>
 </html>
