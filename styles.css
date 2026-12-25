@@ -1922,17 +1922,34 @@ html:not(.js) .card--new .shot { display: none; }
 
 /* The newest work gets a wide card on desktop. The three earlier cards keep their row. */
 @media (min-width: 1001px) {
-  .card--new[data-slug="bilingual-job-ad-field-extractor"] {
+  .card--new[data-slug="predictive-rps"] {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
   }
 
-  .card--new[data-slug="bilingual-job-ad-field-extractor"] .shot {
-    aspect-ratio: auto;
-    min-height: 250px;
-    border-bottom: 0;
+  /* the graphic keeps its 16:10 shape at the top of its side of the card, so the
+     GIF fills its panel exactly: never stretched, never cropped */
+  .card--new[data-slug="predictive-rps"] .shot {
+    grid-area: 1 / 1;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    border-bottom: 1px solid var(--line);
     border-right: 1px solid var(--line);
+  }
+
+  /* the numbers fill the rest of that side, so the wide card has no empty block */
+  .card--new[data-slug="predictive-rps"] .calib {
+    grid-area: 2 / 1;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .card--new[data-slug="predictive-rps"] .new-body {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
   }
 }
 

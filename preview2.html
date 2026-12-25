@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="js" data-density="deep">
+<head><meta charset="utf-8"><link rel="stylesheet" href="styles.css">
+<style>body{margin:0;background:#070a0f}.wrap{max-width:1024px;margin:0 auto;padding:24px}
+.new-work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.card--new .shot{outline:2px solid red}.card--new .calib{outline:2px solid lime}.card--new .new-body{outline:2px solid blue}</style>
+</head><body><div class="wrap"><ul class="new-work"><li class="card card--new reveal in" data-slug="predictive-rps">
+          <div class="shot shot--gif" style="--viz: #22d3ee; background-image: url('assets/rps-clash-poster.webp')">
+            <img src="assets/rps-clash.gif" alt="An animated clash of the game&#39;s own hands: scissors against paper, then rock against scissors, then paper against rock, the winner glowing and the result line changing every round." loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
+          <div class="calib" data-calib-root>
+            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
+              <button type="button" data-calib="adaptive" aria-pressed="true">vs human-like player</button>
+              <button type="button" data-calib="habit" aria-pressed="false">after a habit change</button>
+            </div>
+            <ul class="calib-rows" data-calib-rows>
+              <li><span class="k">win rate, hard</span><span class="v">44.0%</span></li>
+              <li><span class="k">win rate, random</span><span class="v">33.3%</span></li>
+              <li><span class="k">rounds simulated</span><span class="v">360,000</span></li>
+            </ul>
+            <p class="calib-note">Win rates from the repo&#39;s own simulations (results/measurements.json), 95% Wilson intervals.</p>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">ML</span><span class="card-sub">A Markov model that learns your habits, and tells you what it learned</span></div>
+            <h4>Predictive Rock-Paper-Scissors</h4>
+            <p class="meta">44.0% vs a human-like player · 33.3% baseline · 360,000 simulated rounds</p>
+            <ul class="points"><li>A second-order Markov model with Laplace smoothing and decay reads the last two moves and plays the counter to the most likely next one. Against a simulated player who adapts the way people do it wins 44.0% of rounds over 360,000 rounds, against the 33.3% baseline of random play; against a purely random player it stays at 33.3%.</li><li>It recovers when the player changes: 96.2% after the habit shifts. All three levels are measured against the same adaptive player instead of labelled by feel: easy 32.6%, medium 31.7%, hard 44.0%.</li><li>The “what the AI learned about you” panel turns the player&#39;s own rounds into statements, each with the number of rounds behind it, computed from their moves rather than written in advance.</li><li>A 50-round challenge keeps the best score in the browser. Every sound is generated with the Web Audio API (kick, hi-hat, bass, bell), so there are no audio files and no licensed assets, and 37 Egyptian Arabic lines cover the moments of play.</li></ul>
+            <ul class="chips tags"><li>JavaScript (vanilla)</li><li>Markov chains</li><li>Web Audio API</li><li>simulation</li></ul>
+            <div class="shots">
+              <figure><img src="assets/rps-challenge.webp" alt="The 50-round challenge result card on a phone: 27 rounds won, 16 to the AI, 7 ties, a 54.0% win rate and +20.7 points above the 33.3% baseline, with the best challenge score kept in the browser." loading="lazy" decoding="async"><figcaption>50-round challenge</figcaption></figure>
+              <figure><img src="assets/rps-insights.webp" alt="The &#39;what the AI learned about you&#39; screen on a phone: six statements computed from the player&#39;s 50 rounds, each with the number of rounds it was computed from." loading="lazy" decoding="async"><figcaption>What the AI learned</figcaption></figure>
+            </div>
+            <div class="card-foot">
+              <a class="ext" href="https://abdulmunemmedhat-eng.github.io/predictive-rps/" target="_blank" rel="noopener">Play it</a>
+              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/predictive-rps" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li></ul></div></body></html>
