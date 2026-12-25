@@ -54,7 +54,7 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
   <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=1798234364572">
+  <link rel="stylesheet" href="styles.css?v=1798234704334">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -404,6 +404,33 @@
           <p class="block-note">The most recent builds.</p>
         </div>
         <ul class="new-work">
+        <li class="card card--new reveal" data-slug="ecg-calibration">
+          <div class="shot" style="--viz: #fb7185">
+            <canvas data-visual="ecg" role="img" aria-label="An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath."></canvas>
+          </div>
+          <div class="calib" data-calib-root>
+            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
+              <button type="button" data-calib="ptbxl" aria-pressed="true">Trained on PTB-XL (Germany)</button>
+              <button type="button" data-calib="chapman" aria-pressed="false">Tested on Chapman-Shaoxing (China)</button>
+            </div>
+            <ul class="calib-rows" data-calib-rows>
+              <li><span class="k">macro AUC</span><span class="v">0.861</span></li>
+              <li><span class="k">ECE</span><span class="v">0.014</span></li>
+              <li><span class="k">at 0.85-0.95 confidence</span><span class="v">right 86.7%</span></li>
+            </ul>
+            <p class="calib-note">Held-out results from the study&#39;s own runs, not a simulation.</p>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">Research</span><span class="card-sub">Does a 90% confident model stay 90% confident in another country?</span></div>
+            <h4>ECG Calibration Across Hospitals</h4>
+            <p class="meta">PTB-XL × Chapman-Shaoxing · 66,951 records · macro AUC 0.861 → 0.806</p>
+            <ul class="points"><li>One interpretable model, logistic regression over 288 hand-crafted ECG features, trained on PTB-XL in Germany and tested on Chapman-Shaoxing in China, in both directions, on the same five diagnostic superclasses.</li><li>Discrimination partly survives the move, calibration does not: macro AUC falls 0.861 → 0.806 one way and 0.884 → 0.689 the other, while pooled ECE grows 0.014 → 0.114 and 0.008 → 0.166.</li><li>Among the predictions stated at 0.85 to 0.95 confidence, the model is right 86.7% of the time in Germany and 44.2% of the time in China, at the same stated confidence of about 0.90.</li></ul>
+            <ul class="chips tags"><li>Calibration</li><li>ECE</li><li>PTB-XL</li><li>PhysioNet</li><li>scikit-learn</li></ul>
+            <div class="card-foot">
+              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li>
         <li class="card card--new reveal" data-slug="predictive-rps">
           <div class="shot shot--gif" style="--viz: #22d3ee; background-image: url('assets/rps-clash-poster.webp')">
             <img src="assets/rps-clash.gif" alt="An animated clash of the game&#39;s own hands: scissors against paper, then rock against scissors, then paper against rock, the winner glowing and the result line changing every round." loading="lazy" decoding="async" onerror="this.remove()">
@@ -448,33 +475,6 @@
             <ul class="chips tags"><li>Python</li><li>Pyodide</li><li>Arabic NLP</li></ul>
             <div class="card-foot">
               <a class="ext" href="https://abdulmunemmedhat-jd-field-extractor.static.hf.space" target="_blank" rel="noopener">Live Demo</a>
-            </div>
-          </div>
-        </li>
-        <li class="card card--new reveal" data-slug="ecg-calibration">
-          <div class="shot" style="--viz: #fb7185">
-            <canvas data-visual="ecg" role="img" aria-label="An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath."></canvas>
-          </div>
-          <div class="calib" data-calib-root>
-            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
-              <button type="button" data-calib="ptbxl" aria-pressed="true">Trained on PTB-XL (Germany)</button>
-              <button type="button" data-calib="chapman" aria-pressed="false">Tested on Chapman-Shaoxing (China)</button>
-            </div>
-            <ul class="calib-rows" data-calib-rows>
-              <li><span class="k">macro AUC</span><span class="v">0.861</span></li>
-              <li><span class="k">ECE</span><span class="v">0.014</span></li>
-              <li><span class="k">at 0.85-0.95 confidence</span><span class="v">right 86.7%</span></li>
-            </ul>
-            <p class="calib-note">Held-out results from the study&#39;s own runs, not a simulation.</p>
-          </div>
-          <div class="new-body">
-            <div class="card-top"><span class="cat">Research</span><span class="card-sub">Does a 90% confident model stay 90% confident in another country?</span></div>
-            <h4>ECG Calibration Across Hospitals</h4>
-            <p class="meta">PTB-XL × Chapman-Shaoxing · 66,951 records · macro AUC 0.861 → 0.806</p>
-            <ul class="points"><li>One interpretable model, logistic regression over 288 hand-crafted ECG features, trained on PTB-XL in Germany and tested on Chapman-Shaoxing in China, in both directions, on the same five diagnostic superclasses.</li><li>Discrimination partly survives the move, calibration does not: macro AUC falls 0.861 → 0.806 one way and 0.884 → 0.689 the other, while pooled ECE grows 0.014 → 0.114 and 0.008 → 0.166.</li><li>Among the predictions stated at 0.85 to 0.95 confidence, the model is right 86.7% of the time in Germany and 44.2% of the time in China, at the same stated confidence of about 0.90.</li></ul>
-            <ul class="chips tags"><li>Calibration</li><li>ECE</li><li>PTB-XL</li><li>PhysioNet</li><li>scikit-learn</li></ul>
-            <div class="card-foot">
-              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </li>
@@ -701,8 +701,8 @@
 </noscript>
 
 <script type="importmap">
-  {"imports":{"./app.js":"./js/app.js?v=1798234364572","./cards.js":"./js/cards.js?v=1798234364572","./data.js":"./js/data.js?v=1798234364572","./flow.js":"./js/flow.js?v=1798234364572","./palette.js":"./js/palette.js?v=1798234364572","./score.js":"./js/score.js?v=1798234364572","./visuals.js":"./js/visuals.js?v=1798234364572"}}
+  {"imports":{"./app.js":"./js/app.js?v=1798234704334","./cards.js":"./js/cards.js?v=1798234704334","./data.js":"./js/data.js?v=1798234704334","./flow.js":"./js/flow.js?v=1798234704334","./palette.js":"./js/palette.js?v=1798234704334","./score.js":"./js/score.js?v=1798234704334","./visuals.js":"./js/visuals.js?v=1798234704334"}}
 </script>
-<script type="module" src="js/app.js?v=1798234364572"></script>
+<script type="module" src="js/app.js?v=1798234704334"></script>
 </body>
 </html>

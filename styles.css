@@ -1922,7 +1922,7 @@ html:not(.js) .card--new .shot { display: none; }
 
 /* The newest work gets a wide card on desktop. The three earlier cards keep their row. */
 @media (min-width: 1001px) {
-  .card--new[data-slug="predictive-rps"] {
+  .card--new[data-slug="ecg-calibration"] {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -1932,7 +1932,7 @@ html:not(.js) .card--new .shot { display: none; }
 
   /* the graphic keeps its 16:10 shape at the top of its side of the card, so the
      GIF fills its panel exactly: never stretched, never cropped */
-  .card--new[data-slug="predictive-rps"] .shot {
+  .card--new[data-slug="ecg-calibration"] .shot {
     grid-area: 1 / 1;
     aspect-ratio: 16 / 10;
     height: auto;
@@ -1941,13 +1941,13 @@ html:not(.js) .card--new .shot { display: none; }
   }
 
   /* the numbers fill the rest of that side, so the wide card has no empty block */
-  .card--new[data-slug="predictive-rps"] .calib {
+  .card--new[data-slug="ecg-calibration"] .calib {
     grid-area: 2 / 1;
     border-right: 1px solid var(--line);
     border-bottom: 0;
   }
 
-  .card--new[data-slug="predictive-rps"] .new-body {
+  .card--new[data-slug="ecg-calibration"] .new-body {
     grid-area: 1 / 2 / 3 / 3;
     align-self: start;
   }
@@ -1961,10 +1961,19 @@ html:not(.js) .card--new .shot { display: none; }
   }
 
   /* once the cards stack, a full-width 16:10 graphic takes over the card and
-     the page. As a short band it still shows the work, and the text leads. */
+     the page. Cap its height instead of cropping it to a band: the picture is
+     shown whole, at its own proportions, inside a 220px strip. */
   .card--new .shot {
     aspect-ratio: auto;
-    height: 150px;
+    height: 220px;
+  }
+
+  .card--new .shot--gif {
+    background-size: contain;
+  }
+
+  .card--new .shot--gif img {
+    object-fit: contain;
   }
 
   .card--new .new-body {

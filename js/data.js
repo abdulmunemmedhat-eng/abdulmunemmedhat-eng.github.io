@@ -523,6 +523,52 @@ export const projects = [
    below keep their order and their text. ---- */
 export const newWork = [
   {
+    slug: "ecg-calibration",
+    title: "ECG Calibration Across Hospitals",
+    category: "Research",
+    subtitle: "Does a 90% confident model stay 90% confident in another country?",
+    meta: "PTB-XL × Chapman-Shaoxing · 66,951 records · macro AUC 0.861 → 0.806",
+    bullets: [
+      "One interpretable model, logistic regression over 288 hand-crafted ECG features, trained on PTB-XL in Germany and tested on Chapman-Shaoxing in China, in both directions, on the same five diagnostic superclasses.",
+      "Discrimination partly survives the move, calibration does not: macro AUC falls 0.861 → 0.806 one way and 0.884 → 0.689 the other, while pooled ECE grows 0.014 → 0.114 and 0.008 → 0.166.",
+      "Among the predictions stated at 0.85 to 0.95 confidence, the model is right 86.7% of the time in Germany and 44.2% of the time in China, at the same stated confidence of about 0.90.",
+    ],
+    tags: ["Calibration", "ECE", "PTB-XL", "PhysioNet", "scikit-learn"],
+    links: [
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" },
+    ],
+    /* the numbers under the figure: the same model, read on each side of the
+       move. Values are the study's own held-out results, not an illustration. */
+    calibration: {
+      note: "Held-out results from the study's own runs, not a simulation.",
+      views: [
+        {
+          id: "ptbxl",
+          label: "Trained on PTB-XL (Germany)",
+          rows: [
+            { k: "macro AUC", v: "0.861" },
+            { k: "ECE", v: "0.014" },
+            { k: "at 0.85-0.95 confidence", v: "right 86.7%" },
+          ],
+        },
+        {
+          id: "chapman",
+          label: "Tested on Chapman-Shaoxing (China)",
+          rows: [
+            { k: "macro AUC", v: "0.806" },
+            { k: "ECE", v: "0.114" },
+            { k: "at 0.85-0.95 confidence", v: "right 44.2%" },
+          ],
+        },
+      ],
+    },
+    visual: {
+      key: "ecg",
+      color: "#fb7185",
+      alt: "An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath.",
+    },
+  },
+  {
     slug: "predictive-rps",
     title: "Predictive Rock-Paper-Scissors",
     category: "ML",
@@ -602,52 +648,6 @@ export const newWork = [
       key: "jobad",
       color: "#67e8f9",
       alt: "An illustration of five highlighted spans in a job ad connecting to their extracted field labels.",
-    },
-  },
-  {
-    slug: "ecg-calibration",
-    title: "ECG Calibration Across Hospitals",
-    category: "Research",
-    subtitle: "Does a 90% confident model stay 90% confident in another country?",
-    meta: "PTB-XL × Chapman-Shaoxing · 66,951 records · macro AUC 0.861 → 0.806",
-    bullets: [
-      "One interpretable model, logistic regression over 288 hand-crafted ECG features, trained on PTB-XL in Germany and tested on Chapman-Shaoxing in China, in both directions, on the same five diagnostic superclasses.",
-      "Discrimination partly survives the move, calibration does not: macro AUC falls 0.861 → 0.806 one way and 0.884 → 0.689 the other, while pooled ECE grows 0.014 → 0.114 and 0.008 → 0.166.",
-      "Among the predictions stated at 0.85 to 0.95 confidence, the model is right 86.7% of the time in Germany and 44.2% of the time in China, at the same stated confidence of about 0.90.",
-    ],
-    tags: ["Calibration", "ECE", "PTB-XL", "PhysioNet", "scikit-learn"],
-    links: [
-      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" },
-    ],
-    /* the numbers under the figure: the same model, read on each side of the
-       move. Values are the study's own held-out results, not an illustration. */
-    calibration: {
-      note: "Held-out results from the study's own runs, not a simulation.",
-      views: [
-        {
-          id: "ptbxl",
-          label: "Trained on PTB-XL (Germany)",
-          rows: [
-            { k: "macro AUC", v: "0.861" },
-            { k: "ECE", v: "0.014" },
-            { k: "at 0.85-0.95 confidence", v: "right 86.7%" },
-          ],
-        },
-        {
-          id: "chapman",
-          label: "Tested on Chapman-Shaoxing (China)",
-          rows: [
-            { k: "macro AUC", v: "0.806" },
-            { k: "ECE", v: "0.114" },
-            { k: "at 0.85-0.95 confidence", v: "right 44.2%" },
-          ],
-        },
-      ],
-    },
-    visual: {
-      key: "ecg",
-      color: "#fb7185",
-      alt: "An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath.",
     },
   },
   {
