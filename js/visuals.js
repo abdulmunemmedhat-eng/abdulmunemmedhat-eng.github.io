@@ -468,19 +468,25 @@ const ats = {
     const pw = W * (narrow ? 0.585 : 0.64);
     const ph = H * 0.88;
 
-    /* the sheet */
+    /* the sheet: paper stock, not a lightbox. A muted fill plus a light tint
+       of the page's own dark glass keeps it a document on the dark theme
+       instead of the brightest thing on the screen. */
     ctx.save();
     ctx.shadowColor = "rgba(0,0,0,0.62)";
     ctx.shadowBlur = 26;
     ctx.shadowOffsetY = 10;
     rr(ctx, px, py, pw, ph, 3);
-    ctx.fillStyle = "#eef2f8";
+    ctx.fillStyle = "#e3e9f3";
     ctx.fill();
     ctx.restore();
 
     ctx.save();
     rr(ctx, px, py, pw, ph, 3);
     ctx.clip();
+
+    /* the tint layer over the paper */
+    ctx.fillStyle = "rgba(7,10,16,0.22)";
+    ctx.fillRect(px, py, pw, ph);
 
     const cycle = 6.4;
     const p = (t % cycle) / cycle;
@@ -499,9 +505,9 @@ const ats = {
     });
 
     /* the document */
-    const ink = "#0d1521";
-    const soft = "#3d4c65";
-    const faint = "#68768d";
+    const ink = "#0c131e";
+    const soft = "#39465c";
+    const faint = "#5a6779";
     const R = px + pw * 0.92;
     const L = px + pw * 0.08;
     const ar = (s, y, size, color, weight) => {
@@ -531,7 +537,7 @@ const ats = {
     ar("سيرة ذاتية", 0.118, big, ink, 600);
     ar("محلل بيانات", 0.158, body, soft);
 
-    ctx.fillStyle = "#c9d3e2";
+    ctx.fillStyle = "rgba(13,21,33,0.16)";
     ctx.fillRect(L, py + ph * 0.196, R - L, 1);
 
     ar("التعليم", 0.262, mid, ink, 600);

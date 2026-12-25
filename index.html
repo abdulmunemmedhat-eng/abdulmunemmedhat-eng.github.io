@@ -53,7 +53,8 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1798209669772">
+  <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=1798210587925">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,6 +71,13 @@
         <li><a href="#deploy" data-stage="deploy"><span class="num">05</span>Deploy</a></li>
     </ol>
   </nav>
+  <button class="cmdk" id="cmdk" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Search projects, sections and actions">
+    <span class="cmdk-key">Ctrl K</span>
+  </button>
+  <div class="density" id="density" role="group" aria-label="Project card detail">
+    <button type="button" data-density="brief" aria-pressed="false">Brief</button>
+    <button type="button" data-density="deep" aria-pressed="true">Deep</button>
+  </div>
   <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn the generated sound on">
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="sound-label">Sound off</span>
@@ -396,9 +404,21 @@
           <p class="block-note">The three most recent builds.</p>
         </div>
         <ul class="new-work">
-        <li class="card card--new reveal">
+        <li class="card card--new reveal" data-slug="ecg-calibration">
           <div class="shot" style="--viz: #fb7185">
             <canvas data-visual="ecg" role="img" aria-label="An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath."></canvas>
+          </div>
+          <div class="calib" data-calib-root>
+            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
+              <button type="button" data-calib="ptbxl" aria-pressed="true">Trained on PTB-XL (Germany)</button>
+              <button type="button" data-calib="chapman" aria-pressed="false">Tested on Chapman-Shaoxing (China)</button>
+            </div>
+            <ul class="calib-rows" data-calib-rows>
+              <li><span class="k">macro AUC</span><span class="v">0.861</span></li>
+              <li><span class="k">ECE</span><span class="v">0.014</span></li>
+              <li><span class="k">at 0.85-0.95 confidence</span><span class="v">right 86.7%</span></li>
+            </ul>
+            <p class="calib-note">Held-out results from the study&#39;s own runs, not a simulation.</p>
           </div>
           <div class="new-body">
             <div class="card-top"><span class="cat">Research</span><span class="card-sub">Does a 90% confident model stay 90% confident in another country?</span></div>
@@ -411,7 +431,7 @@
             </div>
           </div>
         </li>
-        <li class="card card--new reveal">
+        <li class="card card--new reveal" data-slug="arabic-cv-parser">
           <div class="shot" style="--viz: #ff3b5c">
             <canvas data-visual="ats" role="img" aria-label="A red laser sweeping down an Arabic CV, locking one extracted field on each line it crosses."></canvas>
           </div>
@@ -426,7 +446,7 @@
             </div>
           </div>
         </li>
-        <li class="card card--new reveal">
+        <li class="card card--new reveal" data-slug="telco-retrieve">
           <div class="shot" style="--viz: #a3e635">
             <canvas data-visual="telco" role="img" aria-label="A question pulled out of a stack of 3GPP specifications, the retrieved clauses ranked beside it, and the leaderboard score filling to 0.805."></canvas>
           </div>
@@ -456,7 +476,7 @@
           <span class="count" id="filter-count" aria-live="polite">10 of 10 shown</span>
         </div>
         <ul class="systems">
-        <li class="card reveal" data-category="NLP">
+        <li class="card reveal" data-slug="khidmaty" data-category="NLP">
           <div class="strip" style="--viz: #a78bfa"><canvas data-visual="khidmaty" role="img" aria-label="A complaint routed: three chips lighting up with its category, priority and responsible body."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Graduation project · AI &amp; NLP engineer</span></div>
           <h4>Khidmaty: Arabic Complaint Classification</h4>
@@ -468,7 +488,7 @@
             <a class="ext" href="https://github.com/abdulmunemmedhat-eng/Khidmaty-AI-Complaints-Engine" target="_blank" rel="noopener">Code</a>
           </div>
         </li>
-        <li class="card reveal" data-category="NLP">
+        <li class="card reveal" data-slug="triageos" data-category="NLP">
           <div class="strip" style="--viz: #fb923c"><canvas data-visual="triageos" role="img" aria-label="A parcel read by vision and OCR while its priority climbs to CRITICAL."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">DEPI · AI &amp; ML track project</span></div>
           <h4>TriageOS: Package Complaint Triage</h4>
@@ -480,7 +500,7 @@
             <a class="ext" href="https://depi-smart-support-ai.web.app/" target="_blank" rel="noopener">Live demo</a>
           </div>
         </li>
-        <li class="card reveal" data-category="RAG">
+        <li class="card reveal" data-slug="mlops-rag" data-category="RAG">
           <div class="strip" style="--viz: #38bdf8"><canvas data-visual="rag" role="img" aria-label="A query pulling four chunks in, with the citation locking onto section 3, page 12."></canvas></div>
           <div class="card-top"><span class="cat">RAG</span><span class="card-sub">Retrieval-augmented QA over an Arabic knowledge base</span></div>
           <h4>MLOps MENA RAG Assistant</h4>
@@ -492,7 +512,7 @@
             <a class="ext" href="https://abdulmunem-medhat-mlops-rag-h5inzipxgtj6meilnuvyz4.streamlit.app/" target="_blank" rel="noopener">Live demo</a><a class="ext" href="https://github.com/abdulmunemmedhat-eng/Abdulmunem-Medhat-MLOps-RAG" target="_blank" rel="noopener">Code</a>
           </div>
         </li>
-        <li class="card reveal" data-category="CV">
+        <li class="card reveal" data-slug="plate-reader" data-category="CV">
           <div class="strip" style="--viz: #34d399"><canvas data-visual="plate" role="img" aria-label="A number plate detected and read character by character."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">Detection + CRNN/CTC recognition on CPU</span></div>
           <h4>Egyptian License Plate Reader</h4>
@@ -504,7 +524,7 @@
             <a class="ext" href="https://github.com/abdulmunemmedhat-eng/egyptian-plate-reader" target="_blank" rel="noopener">Code</a>
           </div>
         </li>
-        <li class="card reveal" data-category="CV">
+        <li class="card reveal" data-slug="invoice-extractor" data-category="CV">
           <div class="strip" style="--viz: #fbbf24"><canvas data-visual="invoice" role="img" aria-label="A receipt scanned line by line, each field landing in the JSON beside it."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">OCR to structured JSON</span></div>
           <h4>Arabic Invoice Extractor</h4>
@@ -516,7 +536,7 @@
             <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-invoice-extractor" target="_blank" rel="noopener">Code</a>
           </div>
         </li>
-        <li class="card reveal" data-category="CV">
+        <li class="card reveal" data-slug="arabic-ocr-heatmap" data-category="CV">
           <div class="strip" style="--viz: #2dd4bf"><canvas data-visual="ocrheat" role="img" aria-label="An Arabic page with every word coloured by OCR confidence, green through amber to red, while the flag threshold sweeps across the page."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">Where the OCR errors actually are, measured instead of assumed</span></div>
           <h4>Arabic OCR Confidence Heatmap</h4>
@@ -528,7 +548,7 @@
             <a class="ext" href="https://github.com/abdulmunemmedhat-eng/arabic-ocr-heatmap" target="_blank" rel="noopener">Code</a>
           </div>
         </li>
-        <li class="card reveal" data-category="Systems">
+        <li class="card reveal" data-slug="shared-memory-chat" data-category="Systems">
           <div class="strip" style="--viz: #94a3b8"><canvas data-visual="shm" role="img" aria-label="Two processes exchanging packets through a ring of shared-memory slots."></canvas></div>
           <div class="card-top"><span class="cat">Systems</span><span class="card-sub">Operating systems course project</span></div>
           <h4>Chat System over Shared Memory</h4>
@@ -540,7 +560,7 @@
             
           </div>
         </li>
-        <li class="card reveal" data-category="NLP">
+        <li class="card reveal" data-slug="sms-spam" data-category="NLP">
           <div class="strip" style="--viz: #f472b6"><canvas data-visual="spam" role="img" aria-label="Messages rising into a filter: spam bounces off, ham passes through."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Spam / ham classifier</span></div>
           <h4>SMS Spam Classification</h4>
@@ -552,7 +572,7 @@
             
           </div>
         </li>
-        <li class="card reveal" data-category="ML">
+        <li class="card reveal" data-slug="fatigue-eda" data-category="ML">
           <div class="strip" style="--viz: #4ade80"><canvas data-visual="eda" role="img" aria-label="A scatter of a million records arriving, with the fitted trend drawn over it."></canvas></div>
           <div class="card-top"><span class="cat">ML</span><span class="card-sub">Exploratory data analysis</span></div>
           <h4>Physical Fatigue Data Analysis</h4>
@@ -564,7 +584,7 @@
             
           </div>
         </li>
-        <li class="card reveal" data-category="CV">
+        <li class="card reveal" data-slug="image-classification" data-category="CV">
           <div class="strip" style="--viz: #818cf8"><canvas data-visual="imgcls" role="img" aria-label="A forward pass running through three layers, the class bars filling behind it."></canvas></div>
           <div class="card-top"><span class="cat">CV</span><span class="card-sub">Deep learning fundamentals</span></div>
           <h4>Image Classification Pipeline</h4>
@@ -614,6 +634,18 @@
   <div class="panel-inner" id="panel-body"></div>
 </dialog>
 
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="palette-box" role="document">
+    <div class="palette-input">
+      <span class="palette-glyph" aria-hidden="true">&gt;</span>
+      <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search projects, sections, actions" aria-label="Search projects, sections and actions">
+      <span class="palette-esc" aria-hidden="true">esc</span>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+    <p class="palette-foot"><span data-palette-status aria-live="polite"></span><span class="palette-keys"><kbd>&uarr;</kbd><kbd>&darr;</kbd> move <kbd>&crarr;</kbd> open</span></p>
+  </div>
+</div>
+
 <noscript>
   <p class="noscript">
     Everything on this page is readable without JavaScript: the five stages, all thirteen projects, the numbers and
@@ -622,8 +654,8 @@
 </noscript>
 
 <script type="importmap">
-  {"imports":{"./app.js":"./js/app.js?v=1798209669772","./cards.js":"./js/cards.js?v=1798209669772","./data.js":"./js/data.js?v=1798209669772","./flow.js":"./js/flow.js?v=1798209669772","./score.js":"./js/score.js?v=1798209669772","./visuals.js":"./js/visuals.js?v=1798209669772"}}
+  {"imports":{"./app.js":"./js/app.js?v=1798210587925","./cards.js":"./js/cards.js?v=1798210587925","./data.js":"./js/data.js?v=1798210587925","./flow.js":"./js/flow.js?v=1798210587925","./palette.js":"./js/palette.js?v=1798210587925","./score.js":"./js/score.js?v=1798210587925","./visuals.js":"./js/visuals.js?v=1798210587925"}}
 </script>
-<script type="module" src="js/app.js?v=1798209669772"></script>
+<script type="module" src="js/app.js?v=1798210587925"></script>
 </body>
 </html>

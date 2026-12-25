@@ -538,6 +538,31 @@ export const newWork = [
     links: [
       { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/ecg-cross-hospital-calibration" },
     ],
+    /* the numbers under the figure: the same model, read on each side of the
+       move. Values are the study's own held-out results, not an illustration. */
+    calibration: {
+      note: "Held-out results from the study's own runs, not a simulation.",
+      views: [
+        {
+          id: "ptbxl",
+          label: "Trained on PTB-XL (Germany)",
+          rows: [
+            { k: "macro AUC", v: "0.861" },
+            { k: "ECE", v: "0.014" },
+            { k: "at 0.85-0.95 confidence", v: "right 86.7%" },
+          ],
+        },
+        {
+          id: "chapman",
+          label: "Tested on Chapman-Shaoxing (China)",
+          rows: [
+            { k: "macro AUC", v: "0.806" },
+            { k: "ECE", v: "0.114" },
+            { k: "at 0.85-0.95 confidence", v: "right 44.2%" },
+          ],
+        },
+      ],
+    },
     visual: {
       key: "ecg",
       color: "#fb7185",

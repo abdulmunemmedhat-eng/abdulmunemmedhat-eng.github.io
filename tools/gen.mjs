@@ -168,9 +168,36 @@ const filterButtons = categories
   )
   .join("\n");
 
+const calibBlock = (calib) => {
+  const first = calib.views[0];
+  const tabs = calib.views
+    .map(
+      (v, i) =>
+        `              <button type="button" data-calib="${attr(v.id)}" aria-pressed="${
+          i === 0 ? "true" : "false"
+        }">${esc(v.label)}</button>`
+    )
+    .join("\n");
+  const rows = first.rows
+    .map(
+      (r) =>
+        `              <li><span class="k">${esc(r.k)}</span><span class="v">${esc(r.v)}</span></li>`
+    )
+    .join("\n");
+  return `          <div class="calib" data-calib-root>
+            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
+${tabs}
+            </div>
+            <ul class="calib-rows" data-calib-rows>
+${rows}
+            </ul>
+            <p class="calib-note">${esc(calib.note)}</p>
+          </div>`;
+};
+
 const projectCards = projects
   .map(
-    (p) => `        <li class="card reveal" data-category="${esc(p.category)}">
+    (p) => `        <li class="card reveal" data-slug="${attr(p.slug)}" data-category="${esc(p.category)}">
           ${p.figure ? `<div class="strip" style="--viz: ${attr(p.figure.color)}"><canvas data-visual="${attr(
       p.figure.key
     )}" role="img" aria-label="${attr(p.figure.alt)}"></canvas></div>` : ""}
@@ -211,10 +238,10 @@ const newWorkCards = newWork
     ]
       .filter(Boolean)
       .join("\n              ");
-    return `        <li class="card card--new reveal">
+    return `        <li class="card card--new reveal" data-slug="${attr(p.slug)}">
           <div class="shot" style="--viz: ${attr(viz.color)}">
             <canvas data-visual="${attr(viz.key)}" role="img" aria-label="${attr(viz.alt)}"></canvas>
-          </div>
+          </div>${p.calibration ? "\n" + calibBlock(p.calibration) : ""}
           <div class="new-body">
             <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
       p.subtitle
@@ -301,6 +328,7 @@ const html = `<!DOCTYPE html>
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+  <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
   <link rel="stylesheet" href="styles.css?v=${assetVersion}">
 </head>
 <body data-stage="input">
@@ -314,6 +342,13 @@ const html = `<!DOCTYPE html>
 ${rail}
     </ol>
   </nav>
+  <button class="cmdk" id="cmdk" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Search projects, sections and actions">
+    <span class="cmdk-key">Ctrl K</span>
+  </button>
+  <div class="density" id="density" role="group" aria-label="Project card detail">
+    <button type="button" data-density="brief" aria-pressed="false">Brief</button>
+    <button type="button" data-density="deep" aria-pressed="true">Deep</button>
+  </div>
   <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn the generated sound on">
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="sound-label">Sound off</span>
@@ -564,6 +599,18 @@ ${projectCards}
 <dialog class="panel" id="panel" aria-labelledby="panel-title">
   <div class="panel-inner" id="panel-body"></div>
 </dialog>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="palette-box" role="document">
+    <div class="palette-input">
+      <span class="palette-glyph" aria-hidden="true">&gt;</span>
+      <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search projects, sections, actions" aria-label="Search projects, sections and actions">
+      <span class="palette-esc" aria-hidden="true">esc</span>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+    <p class="palette-foot"><span data-palette-status aria-live="polite"></span><span class="palette-keys"><kbd>&uarr;</kbd><kbd>&darr;</kbd> move <kbd>&crarr;</kbd> open</span></p>
+  </div>
+</div>
 
 <noscript>
   <p class="noscript">

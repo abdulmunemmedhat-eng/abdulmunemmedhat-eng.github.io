@@ -3,10 +3,11 @@
    is already in the HTML, so a browser without JS still reads the whole site.
    ========================================================================== */
 
-import { projects, newWork, traceLabels } from "./data.js";
+import { projects, newWork, traceLabels, stages, site } from "./data.js";
 import { createFlow } from "./flow.js";
 import { createScore } from "./score.js";
 import { mountVisuals } from "./visuals.js";
+import { mountPalette } from "./palette.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -478,3 +479,77 @@ $$("[data-copy]").forEach((btn) => {
 
 const year = $("#year");
 if (year) year.textContent = String(new Date().getFullYear());
+
+/* ---------------- card detail: brief / deep ---------------- */
+
+const DENSITY_KEY = "v4:density";
+const densityButtons = $$("[data-density]");
+
+function paintDensity(mode) {
+  const next = mode === "brief" ? "brief" : "deep";
+  document.documentElement.dataset.density = next;
+  densityButtons.forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.density === next ? "true" : "false")
+  );
+}
+
+if (densityButtons.length) {
+  let savedDensity = null;
+  try {
+    savedDensity = localStorage.getItem(DENSITY_KEY);
+  } catch (err) {
+    savedDensity = null;
+  }
+  paintDensity(savedDensity === "brief" ? "brief" : "deep");
+  densityButtons.forEach((b) => {
+    b.addEventListener("click", () => {
+      const next = b.dataset.density === "brief" ? "brief" : "deep";
+      paintDensity(next);
+      try {
+        localStorage.setItem(DENSITY_KEY, next);
+      } catch (err) {
+        /* private mode: the choice just does not survive the visit */
+      }
+    });
+  });
+}
+
+/* ---------------- ECG calibration readout ---------------- */
+
+const calib = $("[data-calib-root]");
+if (calib) {
+  const project = newWork.find((p) => p.slug === "ecg-calibration");
+  const views = (project && project.calibration && project.calibration.views) || [];
+  const rowsEl = $("[data-calib-rows]", calib);
+  const buttons = $$("[data-calib]", calib);
+
+  const paintCalib = (id) => {
+    const view = views.find((v) => v.id === id) || views[0];
+    if (!view) return;
+    if (rowsEl) {
+      rowsEl.innerHTML = view.rows
+        .map(
+          (r) =>
+            '<li><span class="k">' +
+            escapeHtml(r.k) +
+            '</span><span class="v">' +
+            escapeHtml(r.v) +
+            "</span></li>"
+        )
+        .join("");
+    }
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.calib === view.id ? "true" : "false")
+    );
+  };
+
+  buttons.forEach((b) => b.addEventListener("click", () => paintCalib(b.dataset.calib)));
+  if (buttons.length) paintCalib(buttons[0].dataset.calib);
+}
+
+/* ---------------- command palette ---------------- */
+
+/* a phone has no keyboard to open it with, so the palette is a desktop tool */
+if (window.matchMedia("(min-width: 821px)").matches) {
+  mountPalette({ projects, newWork, stages, site });
+}
