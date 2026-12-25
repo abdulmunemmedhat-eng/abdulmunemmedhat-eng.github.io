@@ -54,7 +54,7 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
   <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=1798211972543">
+  <link rel="stylesheet" href="styles.css?v=1798224889420">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -101,7 +101,7 @@
               Download CV
             </a>
             <a class="btn" href="mailto:abdelmonem9000@gmail.com">Email me</a>
-            <a class="btn" href="#new-work">See all thirteen projects</a>
+            <a class="btn" href="#new-work">See all projects</a>
           </div>
           <p class="hero-facts">
             <span><span class="k">Mail</span><a href="mailto:abdelmonem9000@gmail.com">abdelmonem9000@gmail.com</a></span>
@@ -396,14 +396,29 @@
     <div class="stage-inner wrap">
       <p class="stage-tag"><span class="idx">05</span>Deploy<span class="hint">the response</span></p>
       <h2 class="headline" id="stage-deploy">Shipped, linked, running.</h2>
-      <p class="lede">Thirteen projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.</p>
+      <p class="lede">Projects with links to the code, the live demo or the competition. This is the response the pipeline returns.</p>
 
       <div class="block" id="new-work">
         <div class="block-head">
           <h3 class="block-title">Latest work</h3>
-          <p class="block-note">The three most recent builds.</p>
+          <p class="block-note">The most recent builds.</p>
         </div>
         <ul class="new-work">
+        <li class="card card--new reveal" data-slug="bilingual-job-ad-field-extractor">
+          <div class="shot" style="--viz: #67e8f9">
+            <canvas data-visual="jobad" role="img" aria-label="An illustration of five highlighted spans in a job ad connecting to their extracted field labels."></canvas>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Arabic and English job ads → five fields with source evidence</span></div>
+            <h4>Bilingual Job Ad Field Extractor</h4>
+            <p class="meta">Hugging Face Spaces · Python in the browser</p>
+            <ul class="points"><li>Extracts job title, required experience, education level, field of study, and work mode.</li><li>Click a result to jump to the supporting text.</li><li>Python runs in the browser through Pyodide; no application server or API keys.</li></ul>
+            <ul class="chips tags"><li>Python</li><li>Pyodide</li><li>Arabic NLP</li></ul>
+            <div class="card-foot">
+              <a class="ext" href="https://abdulmunemmedhat-jd-field-extractor.static.hf.space" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </div>
+        </li>
         <li class="card card--new reveal" data-slug="ecg-calibration">
           <div class="shot" style="--viz: #fb7185">
             <canvas data-visual="ecg" role="img" aria-label="An X-ray of a chest: ribs, spine and neck in cyan, a heart glowing red inside it, beating in step with the ECG trace that runs underneath."></canvas>
@@ -648,14 +663,14 @@
 
 <noscript>
   <p class="noscript">
-    Everything on this page is readable without JavaScript: the five stages, all thirteen projects, the numbers and
+    Everything on this page is readable without JavaScript: the five stages, all projects, the details and
     the links. Scripting adds the live background, the generated sound and the per-project pipeline view.
   </p>
 </noscript>
 
 <script type="importmap">
-  {"imports":{"./app.js":"./js/app.js?v=1798211972543","./cards.js":"./js/cards.js?v=1798211972543","./data.js":"./js/data.js?v=1798211972543","./flow.js":"./js/flow.js?v=1798211972543","./palette.js":"./js/palette.js?v=1798211972543","./score.js":"./js/score.js?v=1798211972543","./visuals.js":"./js/visuals.js?v=1798211972543"}}
+  {"imports":{"./app.js":"./js/app.js?v=1798224889420","./cards.js":"./js/cards.js?v=1798224889420","./data.js":"./js/data.js?v=1798224889420","./flow.js":"./js/flow.js?v=1798224889420","./palette.js":"./js/palette.js?v=1798224889420","./score.js":"./js/score.js?v=1798224889420","./visuals.js":"./js/visuals.js?v=1798224889420"}}
 </script>
-<script type="module" src="js/app.js?v=1798211972543"></script>
+<script type="module" src="js/app.js?v=1798224889420"></script>
 </body>
 </html>

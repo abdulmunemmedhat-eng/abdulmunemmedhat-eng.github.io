@@ -374,7 +374,7 @@ ${rail}
               Download CV
             </a>
             <a class="btn" href="mailto:${attr(site.email)}">Email me</a>
-            <a class="btn" href="#new-work">See all thirteen projects</a>
+            <a class="btn" href="#new-work">See all projects</a>
           </div>
           <p class="hero-facts">
             <span><span class="k">Mail</span><a href="mailto:${attr(site.email)}">${esc(
@@ -548,7 +548,7 @@ ${activityItems}
       <div class="block" id="new-work">
         <div class="block-head">
           <h3 class="block-title">Latest work</h3>
-          <p class="block-note">The three most recent builds.</p>
+          <p class="block-note">The most recent builds.</p>
         </div>
         <ul class="new-work">
 ${newWorkCards}
@@ -614,7 +614,7 @@ ${projectCards}
 
 <noscript>
   <p class="noscript">
-    Everything on this page is readable without JavaScript: the five stages, all thirteen projects, the numbers and
+    Everything on this page is readable without JavaScript: the five stages, all projects, the details and
     the links. Scripting adds the live background, the generated sound and the per-project pipeline view.
   </p>
 </noscript>

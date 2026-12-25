@@ -824,5 +824,52 @@ const telco = {
   },
 };
 
-export const cardScenes = { plate, invoice, khidmaty, triageos, rag, shm, spam, eda, imgcls, ocrheat, telco };
+/* ----------------------------------------------- job ad field extractor */
+const jobad = {
+  color: "#67e8f9",
+  draw(ctx, W, H, t, C) {
+    frame(ctx, W, H, C.color);
+    const colors = ["#c7dcff", "#ffdd8f", "#dccdff", "#a9ecd2", "#ffc4d9"];
+    const fields = ["Title", "Experience", "Degree", "Field of study", "Work mode"];
+    const panel = (x, y, w, h, stroke, fill) => {
+      rr(ctx, x, y, w, h, 7);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    };
+    const scale = Math.min(1.24, W / 355, H / 142);
+    const font = Math.max(8, Math.round(10 * scale));
+    const rowH = H * 0.116;
+    const row0 = H * 0.34;
+    const left = W * 0.07;
+    const right = W * 0.63;
+    const end = Math.min(W - 10, W * 0.93);
+    const boxH = rowH * 0.73;
+    panel(left, H * 0.13, W * 0.48, H * 0.76, "#2a3b51", "#111b2c");
+    label(ctx, "JOB AD", left + W * 0.03, H * 0.255, { size: font, color: "#9fb4c9" });
+    label(ctx, "EXTRACTED FIELDS", right, H * 0.255, { size: font, color: C.color });
+    const pulse = Math.floor(mod(t, 7) / 1.4);
+    colors.forEach((color, i) => {
+      const y = row0 + i * rowH;
+      const x = left + W * (i % 2 ? 0.14 : 0.12);
+      const w = W * [0.19, 0.13, 0.15, 0.22, 0.12][i];
+      const c = y + boxH / 2;
+      const gap = W * 0.016;
+      ctx.fillStyle = "#344358";
+      ctx.fillRect(left + W * 0.03, c - 1, x - left - W * 0.03 - gap, 2);
+      ctx.fillRect(x + w + gap, c - 1, left + W * 0.45 - x - w - gap, 2);
+      ctx.beginPath();
+      ctx.moveTo(x + w, c);
+      ctx.lineTo(right, c);
+      ctx.strokeStyle = rgba(color, i === pulse ? 0.8 : 0.22);
+      ctx.stroke();
+      panel(x, y + boxH * 0.19, w, boxH * 0.62, rgba(color, 0.62), rgba(color, i === pulse ? 0.5 : 0.19));
+      panel(right, y, end - right, boxH, rgba(color, i === pulse ? 0.75 : 0.28), "#101827");
+      label(ctx, fields[i], right + W * 0.023, c, { size: font, baseline: "middle", color });
+    });
+  },
+};
+
+export const cardScenes = { plate, invoice, khidmaty, triageos, rag, shm, spam, eda, imgcls, ocrheat, telco, jobad };
 

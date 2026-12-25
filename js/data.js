@@ -70,7 +70,7 @@ export const stages = [
     hint: "the response",
     headline: "Shipped, linked, running.",
     lede:
-      "Thirteen projects, each with the number that matters and a link to the code or the live demo. This is the response the pipeline returns.",
+      "Projects with links to the code, the live demo or the competition. This is the response the pipeline returns.",
   },
 ];
 
@@ -519,10 +519,31 @@ export const projects = [
 ];
 
 
-/* ---- Latest work: the three most recent projects, in their own block above
+/* ---- Latest work: the most recent projects, in their own block above
    the grid. They are deliberately not part of `projects`: the ten systems
    below keep their order and their text. ---- */
 export const newWork = [
+  {
+    slug: "bilingual-job-ad-field-extractor",
+    title: "Bilingual Job Ad Field Extractor",
+    category: "NLP",
+    subtitle: "Arabic and English job ads → five fields with source evidence",
+    meta: "Hugging Face Spaces · Python in the browser",
+    bullets: [
+      "Extracts job title, required experience, education level, field of study, and work mode.",
+      "Click a result to jump to the supporting text.",
+      "Python runs in the browser through Pyodide; no application server or API keys.",
+    ],
+    tags: ["Python", "Pyodide", "Arabic NLP"],
+    links: [
+      { label: "Live Demo", url: "https://abdulmunemmedhat-jd-field-extractor.static.hf.space" },
+    ],
+    visual: {
+      key: "jobad",
+      color: "#67e8f9",
+      alt: "An illustration of five highlighted spans in a job ad connecting to their extracted field labels.",
+    },
+  },
   {
     slug: "ecg-calibration",
     title: "ECG Calibration Across Hospitals",
