@@ -3,7 +3,7 @@
    is already in the HTML, so a browser without JS still reads the whole site.
    ========================================================================== */
 
-import { projects, traceLabels } from "./data.js";
+import { projects, newWork, traceLabels } from "./data.js";
 import { createFlow } from "./flow.js";
 import { createScore } from "./score.js";
 import { mountVisuals } from "./visuals.js";
@@ -286,7 +286,7 @@ const filterBar = $("#filters");
 if (filterBar) {
   const cards = $$("#systems .card");
   const countEl = $("#filter-count");
-  const total = cards.length + $$(".new-work .card").length;
+  const total = cards.length;
   const buttons = $$("button", filterBar);
 
   const apply = (cat) => {
@@ -309,17 +309,20 @@ if (filterBar) {
 const panel = $("#panel");
 let panelIndex = -1;
 
+/* every project that has a pipeline view, the latest work first */
+const allProjects = [...newWork, ...projects];
+
 function openPanel(slug) {
   if (!panel) return;
-  const index = projects.findIndex((p) => p.slug === slug);
+  const index = allProjects.findIndex((p) => p.slug === slug);
   if (index < 0) {
     closePanel(true);
     return;
   }
   panelIndex = index;
-  const p = projects[index];
-  const prev = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
+  const p = allProjects[index];
+  const prev = allProjects[(index - 1 + allProjects.length) % allProjects.length];
+  const next = allProjects[(index + 1) % allProjects.length];
 
   const trace = Object.keys(traceLabels)
     .filter((k) => p.trace && p.trace[k])

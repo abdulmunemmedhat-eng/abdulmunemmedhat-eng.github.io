@@ -4,11 +4,12 @@ The second version of the portfolio. It lives in its own repository so the
 published site at `abdulmunemmedhat-eng.github.io` keeps running unchanged
 until this one is approved.
 
-What is new here: the two latest projects — ECG calibration across hospitals
-and the Arabic CV parser — sit in their own block above the nine systems, each
-with a canvas graphic drawn in code (a heart beating on the ECG trace, a red
-laser sweeping an Arabic CV). Nothing about the nine systems, the sound or the
-layout changed.
+What is new here: the three most recent projects — ECG calibration across
+hospitals, the Arabic CV parser and TelcoRetrieve — sit in their own "Latest
+work" block above the ten systems, each with a canvas graphic drawn in code (a
+heart beating on the ECG trace, a red laser sweeping an Arabic CV, a question
+pulled out of a stack of 3GPP specifications). Nothing about the ten systems,
+the sound or the layout changed.
 
 
 The portfolio, built as a single inference request: scrolling moves the visitor
@@ -78,14 +79,16 @@ who turned sound on gets it started on their first interaction, because browsers
 refuse to start audio without one. With `prefers-reduced-motion` the sound never
 starts by itself; only the button starts it.
 
-**New work (`js/visuals.js`).** Two projects added after the first release —
-ECG calibration across hospitals and the Arabic CV parser — sit in their own
-block above the nine systems, each with a canvas drawn from scratch: a heart
-that beats on the same 72 bpm cycle as the ECG trace beside it, and a red laser
-that sweeps an Arabic CV and locks a field on every line it crosses. One loop
-drives both, only the ones on screen are painted, the pixel ratio is capped,
-and `prefers-reduced-motion` gets a single frame. The nine systems below them
-are untouched.
+**Latest work (`js/visuals.js`).** The three projects added after the first
+release — ECG calibration across hospitals, the Arabic CV parser and
+TelcoRetrieve — sit in their own block above the ten systems, each with a
+canvas drawn from scratch: a heart that beats on the same 72 bpm cycle as the
+ECG trace beside it, a red laser that sweeps an Arabic CV and locks a field on
+every line it crosses, and a question read out of a stack of 3GPP
+specifications with its retrieved clauses ranked beside it. One loop drives
+them, only the ones on screen are painted, the pixel ratio is capped, and
+`prefers-reduced-motion` gets a single frame. The ten systems below them are
+untouched.
 
 **Routing (`js/app.js`).** Hash based: `#input`, `#preprocess`, `#model`,
 `#evaluation`, `#deploy` are the stages, `#systems` the grid, and
@@ -93,8 +96,8 @@ are untouched.
 stage is a real anchor, so the same links work with JavaScript off.
 
 **Progressive enhancement.** All content is in the HTML: with scripting off you
-still get the hero, the five stages, the demo's raw text, all nine systems with
-their numbers, the certifications and the contact details. Scripting adds the
+still get the hero, the five stages, the demo's raw text, all thirteen projects
+with their numbers, the certifications and the contact details. Scripting adds the
 canvas, the sound, the demo steps, the filter and the project panel. Controls
 that only work with scripting are hidden without it.
 
@@ -115,8 +118,8 @@ that only work with scripting are hidden without it.
 
 ## Numbers
 
-Every figure on the page comes from the projects themselves (the nine systems
-and the CV): six complaint categories, 0.8 MB served classifier, ~70% / ~42%
+Every figure on the page comes from the projects themselves (the thirteen
+projects and the CV): six complaint categories, 0.8 MB served classifier, ~70% / ~42%
 plate recognition, 26 evaluation questions, 3 PDF extractors measured, 5,500+
 SMS messages, 1,000,000+ records, 5,000+ images. Nothing here was invented for
 the page.

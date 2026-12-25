@@ -392,8 +392,8 @@
 
       <div class="block" id="new-work">
         <div class="block-head">
-          <h3 class="block-title">New work</h3>
-          <p class="block-note">Both belong to the same body of work. The systems below are unchanged.</p>
+          <h3 class="block-title">Latest work</h3>
+          <p class="block-note">The three most recent builds.</p>
         </div>
         <ul class="new-work">
         <li class="card card--new reveal">
@@ -426,6 +426,22 @@
             </div>
           </div>
         </li>
+        <li class="card card--new reveal">
+          <div class="shot" style="--viz: #a3e635">
+            <canvas data-visual="telco" role="img" aria-label="A question pulled out of a stack of 3GPP specifications, the retrieved clauses ranked beside it, and the leaderboard score filling to 0.805."></canvas>
+          </div>
+          <div class="new-body">
+            <div class="card-top"><span class="cat">RAG</span><span class="card-sub">ITU Zindi TelcoRetrieve Challenge · retrieval and answering over telecom standards</span></div>
+            <h4>TelcoRetrieve: Answers from 3GPP Specifications</h4>
+            <p class="meta">public leaderboard 0.805329254 · answer accuracy 0.88 · token efficiency 63.11</p>
+            <ul class="points"><li>Retrieval over the 3GPP Rel-19 specifications: a question comes in, the pipeline finds the clauses that answer it, and Gemma 3n E4B-it answers from those clauses instead of from memory.</li><li>Closed the first phase at 0.805329254 on the public leaderboard, with answer accuracy 0.88 and token efficiency 63.11; the first working submission scored 0.744.</li><li>Token efficiency is scored, so the context is spent deliberately: the answer is written from the retrieved clauses, not from a model asked to know telecom standards by heart.</li><li>Every run reproduces the submitted file. The pipeline is locked and the environment pinned, so a rerun lands on the same submission instead of a slightly different one.</li></ul>
+            <ul class="chips tags"><li>RAG</li><li>Gemma 3n E4B-it</li><li>3GPP Rel-19</li><li>retrieval</li><li>Python</li></ul>
+            <div class="card-foot">
+              <button type="button" data-project="telco-retrieve">Pipeline view</button>
+              <a class="ext" href="https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge" target="_blank" rel="noopener">Competition</a>
+            </div>
+          </div>
+        </li>
         </ul>
       </div>
 
@@ -437,7 +453,7 @@
           <button type="button" data-cat="CV" aria-pressed="false">CV</button>
           <button type="button" data-cat="ML" aria-pressed="false">ML</button>
           <button type="button" data-cat="Systems" aria-pressed="false">Systems</button>
-          <span class="count" id="filter-count" aria-live="polite">11 of 13 shown</span>
+          <span class="count" id="filter-count" aria-live="polite">10 of 10 shown</span>
         </div>
         <ul class="systems">
         <li class="card reveal" data-category="NLP">
@@ -558,18 +574,6 @@
           <div class="card-foot">
             <button type="button" data-project="image-classification">Pipeline view</button>
             
-          </div>
-        </li>
-        <li class="card reveal" data-category="RAG">
-          <div class="strip" style="--viz: #a3e635"><canvas data-visual="telco" role="img" aria-label="A question pulled out of a stack of 3GPP specifications, the retrieved clauses ranked beside it, and the leaderboard score filling to 0.805."></canvas></div>
-          <div class="card-top"><span class="cat">RAG</span><span class="card-sub">ITU Zindi TelcoRetrieve Challenge · retrieval and answering over telecom standards</span></div>
-          <h4>TelcoRetrieve: Answers from 3GPP Specifications</h4>
-          <p class="meta">public leaderboard 0.805329254 · answer accuracy 0.88 · token efficiency 63.11</p>
-          <ul class="points"><li>Retrieval over the 3GPP Rel-19 specifications: a question comes in, the pipeline finds the clauses that answer it, and Gemma 3n E4B-it answers from those clauses instead of from memory.</li><li>Closed the first phase at 0.805329254 on the public leaderboard, with answer accuracy 0.88 and token efficiency 63.11; the first working submission scored 0.744.</li><li>Token efficiency is scored, so the context is spent deliberately: the answer is written from the retrieved clauses, not from a model asked to know telecom standards by heart.</li></ul>
-          <ul class="chips tags"><li>RAG</li><li>Gemma 3n E4B-it</li><li>3GPP Rel-19</li><li>retrieval</li><li>Python</li></ul>
-          <div class="card-foot">
-            <button type="button" data-project="telco-retrieve">Pipeline view</button>
-            <a class="ext" href="https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge" target="_blank" rel="noopener">Competition</a>
           </div>
         </li>
         </ul>

@@ -1749,11 +1749,11 @@ html:not(.js) .card-foot button {
   color: var(--ink-soft);
 }
 
-/* ---------- new work: two cards with their own graphic ---------- */
+/* ---------- latest work: three cards with their own graphic ---------- */
 
 .new-work {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   list-style: none;
 }
@@ -1821,7 +1821,9 @@ html:not(.js) .card .strip { display: none; }
 
 html:not(.js) .card--new .shot { display: none; }
 
-@media (max-width: 760px) {
+/* three across on a desktop, one under the other below it: never two and a
+   leftover card alone on its own row */
+@media (max-width: 1000px) {
   .new-work {
     grid-template-columns: 1fr;
   }

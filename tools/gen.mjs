@@ -200,12 +200,20 @@ const projectCards = projects
   .join("\n");
 
 const newWorkCards = newWork
-  .map(
-    (p) => `        <li class="card card--new reveal">
-          <div class="shot" style="--viz: ${attr(p.visual.color)}">
-            ${p.visual.key === "ecg"
-              ? `<canvas data-visual="ecg" role="img" aria-label="${attr(p.visual.alt)}"></canvas>`
-              : `<canvas data-visual="${attr(p.visual.key)}" role="img" aria-label="${attr(p.visual.alt)}"></canvas>`}
+  .map((p) => {
+    const viz = p.visual || p.figure;
+    const foot = [
+      p.trace ? `<button type="button" data-project="${esc(p.slug)}">Pipeline view</button>` : "",
+      ...p.links.map(
+        (l) =>
+          `<a class="ext" href="${attr(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+      ),
+    ]
+      .filter(Boolean)
+      .join("\n              ");
+    return `        <li class="card card--new reveal">
+          <div class="shot" style="--viz: ${attr(viz.color)}">
+            <canvas data-visual="${attr(viz.key)}" role="img" aria-label="${attr(viz.alt)}"></canvas>
           </div>
           <div class="new-body">
             <div class="card-top"><span class="cat">${esc(p.category)}</span><span class="card-sub">${esc(
@@ -216,18 +224,11 @@ const newWorkCards = newWork
             <ul class="points">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
             <ul class="chips tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
             <div class="card-foot">
-              ${p.links
-                .map(
-                  (l) =>
-                    `<a class="ext" href="${attr(l.url)}" target="_blank" rel="noopener">${esc(
-                      l.label
-                    )}</a>`
-                )
-                .join("")}
+              ${foot}
             </div>
           </div>
-        </li>`
-  )
+        </li>`;
+  })
   .join("\n");
 
 const year = new Date().getFullYear();
@@ -500,8 +501,8 @@ ${activityItems}
 
       <div class="block" id="new-work">
         <div class="block-head">
-          <h3 class="block-title">New work</h3>
-          <p class="block-note">Both belong to the same body of work. The systems below are unchanged.</p>
+          <h3 class="block-title">Latest work</h3>
+          <p class="block-note">The three most recent builds.</p>
         </div>
         <ul class="new-work">
 ${newWorkCards}
@@ -511,7 +512,7 @@ ${newWorkCards}
       <div class="block" id="systems">
         <div class="filters" id="filters" role="group" aria-label="Filter systems by area">
 ${filterButtons}
-          <span class="count" id="filter-count" aria-live="polite">${projects.length} of ${projects.length + newWork.length} shown</span>
+          <span class="count" id="filter-count" aria-live="polite">${projects.length} of ${projects.length} shown</span>
         </div>
         <ul class="systems">
 ${projectCards}
