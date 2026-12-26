@@ -621,9 +621,155 @@ const ats = {
   },
 };
 
+/* ==========================================================================
+   SEGMENTS — the five customer groups, the centre of each, and one query point
+   travelling between two of them with the label following the nearer group.
+   ========================================================================== */
+
+/* a fixed, hand-jittered scatter around each centre, so the picture is the same
+   on every load and nothing is random at runtime */
+const SEG_JITTER = [
+  [0.16, -0.42], [-0.34, 0.26], [0.42, 0.48], [-0.48, -0.52], [0.62, -0.16],
+  [-0.18, 0.64], [0.28, -0.70], [-0.66, 0.10], [0.50, 0.28], [-0.40, -0.18],
+  [0.08, 0.36], [-0.24, -0.62], [0.56, 0.56], [-0.58, 0.40], [0.34, -0.30],
+  [-0.08, -0.06],
+];
+
+const segments = {
+  color: "#38bdf8",
+  groups: [
+    { x: 0.235, y: 0.715, color: "#38bdf8", tag: "LOW / LOW" },
+    { x: 0.225, y: 0.300, color: "#a78bfa", tag: "LOW / HIGH" },
+    { x: 0.775, y: 0.275, color: "#34d399", tag: "HIGH / HIGH" },
+    { x: 0.785, y: 0.700, color: "#fbbf24", tag: "HIGH / LOW" },
+    { x: 0.505, y: 0.505, color: "#f472b6", tag: "MID" },
+  ],
+
+  draw(ctx, W, H, t, C) {
+    const narrow = W < 420;
+    const fs = narrow ? 7.5 : 9;
+
+    ctx.fillStyle = "#080b12";
+    ctx.fillRect(0, 0, W, H);
+    const halo = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+    halo.addColorStop(0, rgba(C.color, 0.12));
+    halo.addColorStop(1, rgba(C.color, 0));
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+
+    const step = Math.max(18, Math.round(W / 16));
+    ctx.strokeStyle = "rgba(103,232,249,0.055)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = step; x < W; x += step) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+    for (let y = step; y < H; y += step) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+    ctx.stroke();
+
+    /* the axes, kept in two corners */
+    label(ctx, "INCOME \u2192", W - 12, H - 9, { size: fs, align: "right", color: "rgba(148,163,184,0.5)" });
+    label(ctx, "SPEND \u2191", 12, 15, { size: fs, color: "rgba(148,163,184,0.5)" });
+
+    const rx = W * 0.075;
+    const ry = H * 0.10;
+    const dot = Math.max(1.3, W * 0.0034);
+
+    C.groups.forEach((g, gi) => {
+      const cx = g.x * W;
+      const cy = g.y * H;
+
+      /* this group's customers */
+      for (let i = 0; i < SEG_JITTER.length; i += 1) {
+        const j = SEG_JITTER[i];
+        ctx.fillStyle = rgba(g.color, 0.34 + ((i * 7 + gi * 3) % 5) * 0.05);
+        ctx.beginPath();
+        ctx.arc(cx + j[0] * rx * 1.5, cy + j[1] * ry * 1.5, dot, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* the centre */
+      ctx.strokeStyle = rgba(g.color, 0.85);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(4, W * 0.013), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = rgba(g.color, 0.95);
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(1.5, W * 0.005), 0, Math.PI * 2);
+      ctx.fill();
+
+      /* the tag, kept inside the frame whichever side it lands on */
+      ctx.font = `600 ${fs}px ${MONO}`;
+      const tw = ctx.measureText(g.tag).width;
+      const pad = Math.max(12, W * 0.028);
+      let align = "left";
+      let lx = cx + pad;
+      if (lx + tw > W - 10) {
+        align = "right";
+        lx = cx - pad;
+      }
+      if (align === "right" && lx - tw < 8) lx = 8 + tw;
+      if (align === "left" && lx < 8) lx = 8;
+      label(ctx, g.tag, lx, cy + 3, { size: fs, align, color: rgba(g.color, 0.92) });
+    });
+
+    /* the query point: between group 0 and group 2, out and back */
+    const cycle = t % 9;
+    const k = cycle < 4.5 ? ease(seg(cycle, 0.5, 4.0)) : 1 - ease(seg(cycle, 5.0, 8.5));
+    const a = C.groups[0];
+    const b = C.groups[2];
+    const qx = (a.x + (b.x - a.x) * k) * W;
+    const qy = (a.y + (b.y - a.y) * k) * H;
+
+    /* the line it travels along */
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = "rgba(226,232,240,0.20)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(a.x * W, a.y * H);
+    ctx.lineTo(b.x * W, b.y * H);
+    ctx.stroke();
+    ctx.restore();
+
+    /* the point itself, with a slow pulse */
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+    ctx.fillStyle = rgba("#e2e8f0", 0.10 + 0.06 * pulse);
+    ctx.beginPath();
+    ctx.arc(qx, qy, Math.max(7, W * 0.022) * (0.85 + 0.25 * pulse), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f8fafc";
+    ctx.shadowColor = rgba("#f8fafc", 0.8);
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(qx, qy, Math.max(2.4, W * 0.007), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    /* the label follows the nearer group, fading across the switch */
+    const near = k < 0.5 ? a : b;
+    const alpha = clamp(Math.abs(k - 0.5) * 6, 0, 1);
+    ctx.font = `600 ${fs}px ${MONO}`;
+    const text = "NEAREST \u00b7 " + near.tag;
+    const tw = ctx.measureText(text).width;
+    const lx = clamp(qx - tw / 2, 8, Math.max(8, W - tw - 8));
+    const ly = clamp(qy - Math.max(12, H * 0.055), 16, H - 14);
+
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = rgba(near.color, 0.16);
+    rr(ctx, lx - 5, ly - fs - 3, tw + 10, fs + 9, 4);
+    ctx.fill();
+    ctx.strokeStyle = rgba(near.color, 0.5);
+    ctx.lineWidth = 1;
+    rr(ctx, lx - 5, ly - fs - 3, tw + 10, fs + 9, 4);
+    ctx.stroke();
+    label(ctx, text, lx, ly, { size: fs, color: "rgba(248,250,252,0.94)" });
+    ctx.globalAlpha = 1;
+  },
+};
+
 import { cardScenes } from "./cards.js";
 
-const scenes = { ecg, ats, ...cardScenes };
+const scenes = { ecg, ats, segments, ...cardScenes };
 
 /* ==========================================================================
    driver

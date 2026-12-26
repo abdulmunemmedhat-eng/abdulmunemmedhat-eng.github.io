@@ -283,6 +283,37 @@ export const activities = [
 /* ---- 05 Deploy: the ten systems in the grid ---- */
 export const projects = [
   {
+    figure: {
+      key: "segments",
+      color: "#38bdf8",
+      alt: "Five groups of customer dots, each in its own colour, with the centre of every group marked, and a query point travelling between two groups while its nearest-group label changes.",
+    },
+    slug: "customer-segmentation",
+    title: "Customer Segmentation: RFM on Real Transactions",
+    category: "ML",
+    subtitle: "Personal project · analysis and demo",
+    meta: "1.07M rows to 5,837 customers · 7 segments · hold-out validation",
+    featured: true,
+    bullets: [
+      "Segmented 5,837 customers of a UK online retailer from 1.07 million transaction rows, with returns netted against purchases rather than dropped, and only real product codes counted as revenue.",
+      "Turned recency, frequency and spend quintiles into seven named segments, then tested them on data they never saw: scored before 9 September 2011, measured to 9 December 2011. Champions came back at 80.8%, Lost at 13.6%.",
+      "Reported the result that weakens the pitch. A plain recency sort spreads return rates by 65.7 points against 67.2 for the full segmentation, and cross-validated AUC is 0.761 for recency alone against 0.760 for the seven labels. The segmentation earns its place in the action it assigns to each group, not in ranking.",
+      "Shipped an interactive Streamlit demo of the clustering pipeline, with group names generated from each group's own averages at start-up so a label cannot contradict the data.",
+    ],
+    tags: ["Python", "scikit-learn", "Pandas", "Streamlit", "RFM"],
+    links: [
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/customer-segmentation" },
+      { label: "Live demo", url: "https://abdo-customer-segments.streamlit.app" },
+    ],
+    trace: {
+      input: "1,067,371 transaction rows from a UK online retailer over two years, returns included.",
+      prep: "Dropped rows with no customer ID and non-product stock codes, netted returns against purchases, kept positive lines for recency and frequency.",
+      model: "R, F and M quintile scores into seven rule-based segments, with KMeans and a recency-only baseline run alongside for comparison.",
+      eval: "Hold-out window from September to December 2011: Champions return at 80.8%, Lost at 13.6%; cross-validated AUC 0.760 for the labels against 0.761 for recency alone.",
+      ship: "A notebook where every number is generated in-cell, plus a Streamlit demo of the clustering pipeline.",
+    },
+  },
+  {
     figure: { key: "khidmaty", color: "#a78bfa", alt: "A complaint routed: three chips lighting up with its category, priority and responsible body." },
     slug: "khidmaty",
     title: "Khidmaty: Arabic Complaint Classification",

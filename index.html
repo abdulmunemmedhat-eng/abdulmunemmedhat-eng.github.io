@@ -54,7 +54,7 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
   <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=1798234704334">
+  <link rel="stylesheet" href="styles.css?v=1798246522528">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -520,9 +520,21 @@
           <button type="button" data-cat="CV" aria-pressed="false">CV</button>
           <button type="button" data-cat="ML" aria-pressed="false">ML</button>
           <button type="button" data-cat="Systems" aria-pressed="false">Systems</button>
-          <span class="count" id="filter-count" aria-live="polite">10 of 10 shown</span>
+          <span class="count" id="filter-count" aria-live="polite">11 of 11 shown</span>
         </div>
         <ul class="systems">
+        <li class="card reveal" data-slug="customer-segmentation" data-category="ML">
+          <div class="strip" style="--viz: #38bdf8"><canvas data-visual="segments" role="img" aria-label="Five groups of customer dots, each in its own colour, with the centre of every group marked, and a query point travelling between two groups while its nearest-group label changes."></canvas></div>
+          <div class="card-top"><span class="cat">ML</span><span class="card-sub">Personal project · analysis and demo</span></div>
+          <h4>Customer Segmentation: RFM on Real Transactions</h4>
+          <p class="meta">1.07M rows to 5,837 customers · 7 segments · hold-out validation</p>
+          <ul class="points"><li>Segmented 5,837 customers of a UK online retailer from 1.07 million transaction rows, with returns netted against purchases rather than dropped, and only real product codes counted as revenue.</li><li>Turned recency, frequency and spend quintiles into seven named segments, then tested them on data they never saw: scored before 9 September 2011, measured to 9 December 2011. Champions came back at 80.8%, Lost at 13.6%.</li><li>Reported the result that weakens the pitch. A plain recency sort spreads return rates by 65.7 points against 67.2 for the full segmentation, and cross-validated AUC is 0.761 for recency alone against 0.760 for the seven labels. The segmentation earns its place in the action it assigns to each group, not in ranking.</li></ul>
+          <ul class="chips tags"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Streamlit</li><li>RFM</li></ul>
+          <div class="card-foot">
+            <button type="button" data-project="customer-segmentation">Pipeline view</button>
+            <a class="ext" href="https://github.com/abdulmunemmedhat-eng/customer-segmentation" target="_blank" rel="noopener">Code</a><a class="ext" href="https://abdo-customer-segments.streamlit.app" target="_blank" rel="noopener">Live demo</a>
+          </div>
+        </li>
         <li class="card reveal" data-slug="khidmaty" data-category="NLP">
           <div class="strip" style="--viz: #a78bfa"><canvas data-visual="khidmaty" role="img" aria-label="A complaint routed: three chips lighting up with its category, priority and responsible body."></canvas></div>
           <div class="card-top"><span class="cat">NLP</span><span class="card-sub">Graduation project · AI &amp; NLP engineer</span></div>
@@ -701,8 +713,8 @@
 </noscript>
 
 <script type="importmap">
-  {"imports":{"./app.js":"./js/app.js?v=1798234704334","./cards.js":"./js/cards.js?v=1798234704334","./data.js":"./js/data.js?v=1798234704334","./flow.js":"./js/flow.js?v=1798234704334","./palette.js":"./js/palette.js?v=1798234704334","./score.js":"./js/score.js?v=1798234704334","./visuals.js":"./js/visuals.js?v=1798234704334"}}
+  {"imports":{"./app.js":"./js/app.js?v=1798246522528","./cards.js":"./js/cards.js?v=1798246522528","./data.js":"./js/data.js?v=1798246522528","./flow.js":"./js/flow.js?v=1798246522528","./palette.js":"./js/palette.js?v=1798246522528","./score.js":"./js/score.js?v=1798246522528","./visuals.js":"./js/visuals.js?v=1798246522528"}}
 </script>
-<script type="module" src="js/app.js?v=1798234704334"></script>
+<script type="module" src="js/app.js?v=1798246522528"></script>
 </body>
 </html>
