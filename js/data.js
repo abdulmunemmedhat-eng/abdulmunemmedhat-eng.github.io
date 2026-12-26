@@ -642,7 +642,7 @@ export const newWork = [
       ],
     },
     visual: {
-      gif: "assets/rps-clash.gif",
+      gif: "assets/rps-clash.webp",
       poster: "assets/rps-clash-poster.webp",
       color: "#22d3ee",
       alt: "An animated clash of the game's own hands: scissors against paper, then rock against scissors, then paper against rock, the winner glowing and the result line changing every round.",
