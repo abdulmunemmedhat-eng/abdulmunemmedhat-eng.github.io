@@ -240,13 +240,11 @@ const newWorkCards = newWork
       .join("\n              ");
     const shotInner = viz.gif
       ? `<img src="${attr(viz.gif)}" alt="${attr(viz.alt)}" loading="lazy" decoding="async" onerror="this.remove()">`
-      : viz.img
-      ? `<img src="${attr(viz.img)}" alt="${attr(viz.alt)}" loading="lazy" decoding="async">`
       : `<canvas data-visual="${attr(viz.key)}" role="img" aria-label="${attr(viz.alt)}"></canvas>`;
     const shotStyle = viz.gif
       ? `--viz: ${attr(viz.color)}; background-image: url('${attr(viz.poster)}')`
       : `--viz: ${attr(viz.color)}`;
-    const shotClass = viz.gif ? "shot shot--gif" : viz.img ? "shot shot--img" : "shot";
+    const shotClass = viz.gif ? "shot shot--gif" : "shot";
     const shots = p.shots && p.shots.length
       ? `
             <div class="shots">${p.shots

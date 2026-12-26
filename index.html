@@ -54,7 +54,7 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M14 40h8l6-16 6 22 5-14h11' fill='none' stroke='%2367e8f9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
   <script>try{if(localStorage.getItem("v4:density")==="brief")document.documentElement.dataset.density="brief"}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=1798245918677">
+  <link rel="stylesheet" href="styles.css?v=1798234704334">
 </head>
 <body data-stage="input">
 <a class="skip" href="#main">Skip to content</a>
@@ -431,34 +431,6 @@
             </div>
           </div>
         </li>
-        <li class="card card--new reveal" data-slug="customer-segmentation">
-          <div class="shot shot--img" style="--viz: #fbbf24">
-            <img src="assets/segments-summary.png" alt="The notebook&#39;s own segment summary: for each of the seven RFM segments, the share of customers against the share of net revenue, with Champions at 69.0% of revenue on 21.8% of customers." loading="lazy" decoding="async">
-          </div>
-          <div class="calib" data-calib-root>
-            <div class="calib-tabs" role="group" aria-label="Show the study's numbers from">
-              <button type="button" data-calib="predict" aria-pressed="true">Does it predict who returns?</button>
-              <button type="button" data-calib="capture" aria-pressed="false">Who captures the next period</button>
-            </div>
-            <ul class="calib-rows" data-calib-rows>
-              <li><span class="k">recency alone, AUC</span><span class="v">0.761</span></li>
-              <li><span class="k">R, F and M continuous</span><span class="v">0.786</span></li>
-              <li><span class="k">the seven rule segments</span><span class="v">0.760</span></li>
-            </ul>
-            <p class="calib-note">Held-out results from the notebook&#39;s own run, not a re-computation.</p>
-          </div>
-          <div class="new-body">
-            <div class="card-top"><span class="cat">ML</span><span class="card-sub">Who is worth keeping, and does the segmentation beat a plain ranking?</span></div>
-            <h4>Customer Segmentation: RFM and KMeans</h4>
-            <p class="meta">5,837 customers · 7 RFM segments · Champions 21.8% of customers, 69.0% of revenue · Streamlit app</p>
-            <ul class="points"><li>Cleaned 1,067,371 rows of retail invoices down to 802,632 (no customer ID, non-positive price and non-product codes removed), then split 5,837 customers into seven rule-based RFM segments over 16.7m GBP of net revenue.</li><li>The segments are tested against the obvious alternative instead of assumed: on a holdout window the seven labels predict a return at AUC 0.760, no better than recency alone at 0.761, and Champions captured 66.9% of future revenue where the top 1,192 spenders captured 69.6%.</li><li>What they add is a named action per group: Champions are 21.8% of customers and 69.0% of revenue, Needs attention another 20.0% and 13.3%, and the notebook works out the break-even response rate each campaign has to clear.</li><li>Shipped as a Streamlit app on the Mall Customers data: StandardScaler and KMeans with k=5 return the segment and its action for a typed-in customer, and flag one too far from every centre to assign.</li></ul>
-            <ul class="chips tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>RFM</li><li>KMeans</li><li>Streamlit</li></ul>
-            <div class="card-foot">
-              <a class="ext" href="https://abdo-customer-segments.streamlit.app" target="_blank" rel="noopener">Live app</a>
-              <a class="ext" href="https://github.com/abdulmunemmedhat-eng/customer-segmentation" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </li>
         <li class="card card--new reveal" data-slug="predictive-rps">
           <div class="shot shot--gif" style="--viz: #22d3ee; background-image: url('assets/rps-clash-poster.webp')">
             <img src="assets/rps-clash.gif" alt="An animated clash of the game&#39;s own hands: scissors against paper, then rock against scissors, then paper against rock, the winner glowing and the result line changing every round." loading="lazy" decoding="async" onerror="this.remove()">
@@ -729,8 +701,8 @@
 </noscript>
 
 <script type="importmap">
-  {"imports":{"./app.js":"./js/app.js?v=1798245918677","./cards.js":"./js/cards.js?v=1798245918677","./data.js":"./js/data.js?v=1798245918677","./flow.js":"./js/flow.js?v=1798245918677","./palette.js":"./js/palette.js?v=1798245918677","./score.js":"./js/score.js?v=1798245918677","./visuals.js":"./js/visuals.js?v=1798245918677"}}
+  {"imports":{"./app.js":"./js/app.js?v=1798234704334","./cards.js":"./js/cards.js?v=1798234704334","./data.js":"./js/data.js?v=1798234704334","./flow.js":"./js/flow.js?v=1798234704334","./palette.js":"./js/palette.js?v=1798234704334","./score.js":"./js/score.js?v=1798234704334","./visuals.js":"./js/visuals.js?v=1798234704334"}}
 </script>
-<script type="module" src="js/app.js?v=1798245918677"></script>
+<script type="module" src="js/app.js?v=1798234704334"></script>
 </body>
 </html>
