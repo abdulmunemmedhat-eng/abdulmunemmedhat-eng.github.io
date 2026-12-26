@@ -569,6 +569,54 @@ export const newWork = [
     },
   },
   {
+    slug: "customer-segmentation",
+    title: "Customer Segmentation: RFM and KMeans",
+    category: "ML",
+    subtitle: "Who is worth keeping, and does the segmentation beat a plain ranking?",
+    meta: "5,837 customers · 7 RFM segments · Champions 21.8% of customers, 69.0% of revenue · Streamlit app",
+    bullets: [
+      "Cleaned 1,067,371 rows of retail invoices down to 802,632 (no customer ID, non-positive price and non-product codes removed), then split 5,837 customers into seven rule-based RFM segments over 16.7m GBP of net revenue.",
+      "The segments are tested against the obvious alternative instead of assumed: on a holdout window the seven labels predict a return at AUC 0.760, no better than recency alone at 0.761, and Champions captured 66.9% of future revenue where the top 1,192 spenders captured 69.6%.",
+      "What they add is a named action per group: Champions are 21.8% of customers and 69.0% of revenue, Needs attention another 20.0% and 13.3%, and the notebook works out the break-even response rate each campaign has to clear.",
+      "Shipped as a Streamlit app on the Mall Customers data: StandardScaler and KMeans with k=5 return the segment and its action for a typed-in customer, and flag one too far from every centre to assign.",
+    ],
+    tags: ["Python", "pandas", "scikit-learn", "RFM", "KMeans", "Streamlit"],
+    links: [
+      { label: "Live app", url: "https://abdo-customer-segments.streamlit.app" },
+      { label: "Code", url: "https://github.com/abdulmunemmedhat-eng/customer-segmentation" },
+    ],
+    /* the holdout numbers under the figure: the same question asked three ways,
+       read straight off the notebook's own section 7 output. */
+    calibration: {
+      note: "Held-out results from the notebook's own run, not a re-computation.",
+      views: [
+        {
+          id: "predict",
+          label: "Does it predict who returns?",
+          rows: [
+            { k: "recency alone, AUC", v: "0.761" },
+            { k: "R, F and M continuous", v: "0.786" },
+            { k: "the seven rule segments", v: "0.760" },
+          ],
+        },
+        {
+          id: "capture",
+          label: "Who captures the next period",
+          rows: [
+            { k: "the Champions segment", v: "66.9%" },
+            { k: "the top 1,192 spenders", v: "69.6%" },
+            { k: "return-rate spread, 7 groups", v: "67.2 pts" },
+          ],
+        },
+      ],
+    },
+    visual: {
+      img: "assets/segments-summary.png",
+      color: "#fbbf24",
+      alt: "The notebook's own segment summary: for each of the seven RFM segments, the share of customers against the share of net revenue, with Champions at 69.0% of revenue on 21.8% of customers.",
+    },
+  },
+  {
     slug: "predictive-rps",
     title: "Predictive Rock-Paper-Scissors",
     category: "ML",

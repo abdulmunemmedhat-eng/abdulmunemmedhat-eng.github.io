@@ -1881,6 +1881,16 @@ html:not(.js) .card .strip { display: none; }
   display: block;
 }
 
+/* a still image instead of a drawn figure: the notebook's own chart */
+.card--new .shot--img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* the still screenshots under a card: the challenge card and the insight screen */
 .card .shots {
   display: grid;
